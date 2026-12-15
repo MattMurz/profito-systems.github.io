@@ -1188,6 +1188,19 @@
         else document.getElementById('top').scrollIntoView({ block: 'start' });
       }
     }
+    // Reveal the target before the browser tries to scroll to a previously hidden section.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const hash = link.getAttribute('href');
+      if (!document.getElementById(hash.slice(1))) return;
+      event.preventDefault();
+      if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+      showSelectedModule(true);
+      const destination = document.getElementById(hash.slice(1));
+      const heading = destination.querySelector('h1, h2');
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    });
     window.addEventListener('hashchange', () => showSelectedModule(true));
     showSelectedModule(Boolean(window.location.hash || hasValidMeasurement));
   </script>

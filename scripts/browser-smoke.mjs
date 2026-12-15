@@ -56,6 +56,7 @@ try {
     assert.equal(await polishPage.locator('#welcome .choice-card').count(), 4);
     assert.equal(await polishPage.locator('main > .app-module:visible').count(), 0, 'home must show choices rather than every tool');
     await polishPage.locator('#welcome a[href="#suppliers"]').click();
+    await polishPage.locator('#suppliers').waitFor({ state: 'visible' });
     assert.equal(await polishPage.locator('#suppliers').isVisible(), true);
     assert.equal(await polishPage.locator('#planner').isVisible(), false);
     assert.equal(await polishPage.locator('#allChoices').isVisible(), true);
@@ -140,6 +141,7 @@ try {
     assert.equal(await quotePage.locator('#quote').isVisible(), true, 'direct quote deep link');
     assert.equal(await quotePage.locator('#planner').isVisible(), false);
     await quotePage.locator('header nav a[href="#planner"]').click();
+    await quotePage.locator('#planner').waitFor({ state: 'visible' });
     assert.equal(await quotePage.locator('#planner').isVisible(), true);
     await quotePage.locator('#plannerArea').fill('4');
     await quotePage.locator('#tilePlannerForm button[type="submit"]').click();
@@ -147,6 +149,7 @@ try {
       'an explicitly requested estimate still fills the quote');
     await quotePage.goto(origin + '/__site/index.html#quote');
     await quotePage.locator('#allChoices').click();
+    await quotePage.locator('#welcome').waitFor({ state: 'visible' });
     assert.equal(await quotePage.locator('#welcome').isVisible(), true);
     await quotePage.locator('#welcome a[href="#quote"]').click();
     await quotePage.locator('#quoteName').fill('Ada Example');
@@ -202,9 +205,11 @@ try {
       assert.equal(await page.locator('main > .app-module:visible').count(), 0);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'homepage horizontal overflow');
       await page.locator('#welcome a[href="#find-trade"]').click();
+      await page.locator('#find-trade').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#find-trade').isVisible(), true);
       assert.equal(await page.locator('#suppliers').isVisible(), false);
       await page.goBack();
+      await page.locator('#welcome').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#welcome').isVisible(), true, 'browser back returns to choices');
     }
     await page.goto(miarkaUrl);
