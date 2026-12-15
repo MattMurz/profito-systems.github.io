@@ -33,9 +33,9 @@ const dictionaryEnd = strings.indexOf('  const supported =', dictionaryStart);
 assert.ok(dictionaryStart >= 0 && dictionaryEnd > dictionaryStart);
 const dictionaries = vm.runInNewContext(strings.slice(dictionaryStart, dictionaryEnd) + '\n({en, ...additionalLanguages})');
 const baseKeys = Object.keys(dictionaries.en).sort();
-for (const lang of ['de','fr','es']) {
+for (const lang of ['de','fr','es','ro']) {
   assert.deepEqual(Object.keys(dictionaries[lang]).sort(), baseKeys);
   for (const key of baseKeys) assert.ok(dictionaries[lang][key].trim(), lang + ': ' + key);
 }
-assert.ok(strings.includes("const supported = ['en','pl','de','fr','es']"));
-console.log('Miarka five-language dictionary coverage and privacy checks PASS.');
+assert.ok(strings.includes("const supported = ['en','pl','de','fr','es','ro']"));
+console.log('Miarka six-language dictionary coverage and privacy checks PASS.');

@@ -73,7 +73,28 @@
       statusError: 'No se pudo copiar. Abre tu correo o copia el texto manualmente.',
       direct: 'Escribir directamente'
     }
-  };
+,
+    ro: {
+      "open": "💬 Raportează o eroare sau propune o idee",
+      "title": "Contribuie la dezvoltarea Profito Systems",
+      "intro": "Acesta este un test public gratuit. Ce ar trebui să funcționeze diferit pentru tine?",
+      "category": "Tip de feedback",
+      "bug": "Ceva nu funcționează",
+      "idea": "O idee sau o funcție nouă",
+      "usability": "Ceva este greu de folosit",
+      "other": "Alte observații",
+      "details": "Ce s-a întâmplat sau ce ai îmbunătăți?",
+      "detailsHint": "Descrie problema sau ideea. Pentru o eroare, include pașii de reproducere.",
+      "contact": "E-mailul tău (opțional, dacă dorești răspuns)",
+      "privacy": "Nu este necesar un cont. Formularul nu încarcă și nu salvează nimic. Aplicația de e-mail deschide o ciornă pe care o trimiți singur. Nu include parole, adrese private, acte de identitate sau date de plată.",
+      "openMail": "Deschide ciorna de e-mail",
+      "copy": "Copiază raportul",
+      "cancel": "Închide",
+      "statusMail": "S-a solicitat deschiderea ciornei. Apasă Trimite în aplicația de e-mail; pagina nu a transmis nimic.",
+      "statusCopy": "Raport copiat. Lipește-l într-un e-mail către profito.systems@gmail.com.",
+      "statusError": "Copierea automată nu a reușit. Deschide ciorna de e-mail sau copiază textul manual.",
+      "direct": "Scrie direct prin e-mail"
+    }  };
 
   const emailAddress = 'profito.systems@gmail.com';
   const make = (tag, parent, className) => {

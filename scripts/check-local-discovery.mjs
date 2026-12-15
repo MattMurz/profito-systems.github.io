@@ -32,10 +32,10 @@ const wordsEnd = app.indexOf('  const queries =', wordsStart);
 assert.ok(wordsStart >= 0 && wordsEnd > wordsStart);
 const dictionaries = vm.runInNewContext(app.slice(wordsStart, wordsEnd) + '\nwords');
 const englishKeys = Object.keys(dictionaries.en).sort();
-for (const lang of ['en','pl','de','fr','es']) {
+for (const lang of ['en','pl','de','fr','es','ro']) {
   assert.deepEqual(Object.keys(dictionaries[lang]).sort(), englishKeys);
   for (const key of englishKeys) assert.ok(dictionaries[lang][key].trim(), lang + ': ' + key);
   assert.ok(page.includes('value="' + lang + '"'));
 }
 assert.ok(page.includes('id="localCountry"') && app.includes('countries[country]'));
-console.log('Profito Local five-language, country, privacy, navigation and sitemap checks PASS');
+console.log('Profito Local six-language, country, privacy, navigation and sitemap checks PASS');

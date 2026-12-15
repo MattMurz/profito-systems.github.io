@@ -124,7 +124,7 @@ vm.runInContext(
   { filename: 'index.html translations' },
 );
 const translationsForCheck = localizationContext.translationsForCheck;
-const supportedLanguages = Array.of('en', 'pl', 'de', 'fr', 'es');
+const supportedLanguages = Array.of('en', 'pl', 'de', 'fr', 'es', 'ro');
 const localizationKeys = new Set(Array.from(
   indexHtml.matchAll(/data-i18n(?:-(?:aria|alt|content))?="([^"]+)"/g),
   (match) => match[1],

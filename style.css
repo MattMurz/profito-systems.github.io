@@ -903,3 +903,6 @@ main > .app-module, #top { scroll-margin-top: 7rem; }
   .choice-card { padding: .85rem; }
   main > .app-module, #top { scroll-margin-top: 1rem; }
 }
+
+/* Six native languages: wrap at small viewport sizes without horizontal overflow. */
+.lang-switcher { flex-wrap: wrap; justify-content: center; min-width: 0; }

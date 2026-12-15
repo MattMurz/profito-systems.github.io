@@ -91,7 +91,7 @@ try {
     assert.equal(await polishPage.locator('#localLanguage').inputValue(), 'de');
     assert.equal(await polishPage.locator('#localCountry').inputValue(), 'PL');
     assert.equal(await polishPage.locator('h1').textContent(), 'Finden Sie, was Sie in Ihrer Nähe brauchen.');
-    for (const language of ['fr','es','pl','en','de']) {
+    for (const language of ['fr','es','ro','pl','en','de']) {
       await polishPage.locator('#localLanguage').selectOption(language);
       assert.equal(await polishPage.locator('html').getAttribute('lang'), language);
     }
@@ -117,8 +117,29 @@ try {
     await polishPage.evaluate(() => localStorage.setItem('profitoMeasuredAreaM2','987.65'));
     await polishPage.reload();
     assert.notEqual(await polishPage.locator('#plannerArea').inputValue(), '987.65', 'an old measurement must not prefill a fresh quote');
-    console.log('Five-language and country handoff across project-prefix Home, Local and Miarka passed');
+    console.log('Six-language and country handoff across project-prefix Home, Local and Miarka passed');
     await polishPage.close();
+
+    const romanianPage = await browser.newPage({ locale: 'ro-RO', timezoneId: 'Europe/London', viewport: { width: 320, height: 700 } });
+    romanianPage.on('pageerror', error => failures.push(error.message));
+    await romanianPage.goto(origin + '/__site/');
+    assert.equal(await romanianPage.locator('html').getAttribute('lang'), 'ro');
+    assert.equal(await romanianPage.locator('#supplierCountry').inputValue(), 'GB');
+    assert.equal(await romanianPage.locator('#welcome h1').textContent(), 'Ce cauți?');
+    assert.equal(await romanianPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
+    await romanianPage.locator('#foodChoice').click();
+    assert.equal(await romanianPage.locator('#localLanguage').inputValue(), 'ro');
+    assert.equal(await romanianPage.locator('#localCategory').inputValue(), 'produce');
+    assert.equal(await romanianPage.locator('#localCountry').inputValue(), 'GB');
+    await romanianPage.locator('a[data-t="navMeasure"]').click();
+    await romanianPage.locator('#miarkaLanguage').waitFor();
+    assert.equal(await romanianPage.locator('#miarkaLanguage').inputValue(), 'ro');
+    assert.equal(await romanianPage.locator('#upload-title').textContent(), 'Adaugă o fotografie');
+    assert.ok((await romanianPage.evaluate(() => window.miarkaTranslate('Tryb ręczny: pozostało 3 punktów. Powiększ zdjęcie dla dokładności.'))).includes('3 puncte'));
+    await romanianPage.locator('#profitoFeedbackOpen').click();
+    assert.equal(await romanianPage.locator('#profitoFeedbackTitle').textContent(), 'Contribuie la dezvoltarea Profito Systems');
+    await romanianPage.close();
+    console.log('Romanian device language, UK country, local food, Miarka and feedback PASS');
 
     const frenchPage = await browser.newPage({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 390, height: 844 } });
     frenchPage.on('pageerror', (error) => failures.push(error.message));
