@@ -149,12 +149,20 @@ jobs:
             return 1
           }
           verify '' 'id="quoteForm"'
+          verify '' 'id="welcome"'
+          verify '' 'data-lang="ro"'
+          verify 'miarka/i18n.js' "'ro','Română'"
+          verify 'local/' 'value="ro"'
+          verify 'local/local.js' 'Europe/Bucharest'
           verify '' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/"'
           verify 'miarka/' 'id="sendAreaBtn"'
           verify 'miarka/' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/miarka/"'
           verify 'local/' 'id="localSearchForm"'
           verify 'local/' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/local/"'
+          verify 'agents/' 'Information for visitors and AI assistants'
           verify 'feedback-widget.js' 'profito.systems@gmail.com'
           verify 'feedback-widget.css' ':focus-visible'
           verify 'sitemap.xml' '<loc>https://mattmurz.github.io/profito-systems.github.io/miarka/</loc>'
           echo "PROFITO_PUBLIC_CUSTOMER_ROUTES_PASS"
+          target_status="$(curl --proto '=https' --silent --show-error --max-time 12 --output /dev/null --write-out '%{http_code}' https://profito-systems.github.io/ || true)"
+          echo "TARGET_SHORT_HOST_HTTP=${target_status:-unavailable} (informational; no automatic DNS or owner change)"
