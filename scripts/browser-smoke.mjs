@@ -236,16 +236,16 @@ try {
     const expectedImages = Array.of(
       'work_013.jpg', 'work_167.jpg', 'work_208.jpg', 'work_249.jpg',
       'work_101.jpg', 'work_106.jpg', 'work_111.jpg', 'work_151.jpg',
-      'work_116.jpg', 'work_267.jpg', 'work_063.jpg', 'work_294.jpg',
+      'work_044.jpg', 'work_062.jpg', 'work_152.jpg', 'work_229.jpg', 'work_239.jpg', 'work_258.jpg',
     );
     const finalCaptionByLanguage = {
-      en: 'Bathroom detail',
-      pl: 'Detal łazienki',
-      de: 'Baddetail',
-      fr: 'Détail de salle de bains',
-      es: 'Detalle de baño',
-      ro: 'Detaliu de baie',
-    };
+  "en": "Joinery workshop",
+  "pl": "Warsztat stolarski",
+  "de": "Schreinerwerkstatt",
+  "fr": "Atelier de menuiserie",
+  "es": "Taller de carpintería",
+  "ro": "Atelier de tâmplărie"
+};
     for (const viewport of Array.of(
       { width: 1280, height: 900 },
       { width: 390, height: 844 },
@@ -258,7 +258,7 @@ try {
       await galleryPage.goto(origin + '/__site/index.html#portfolio');
       await galleryPage.locator('#portfolio').waitFor({state:'visible'});
       const figures = galleryPage.locator('#portfolio .gallery figure');
-      assert.equal(await figures.count(), 12, 'gallery must display 12 figures');
+      assert.equal(await figures.count(), 14, 'gallery must display 14 figures');
       const imageNames = await figures.locator('img').evaluateAll(
         (images) => images.map((img) => img.getAttribute('src').split('/').at(-1)),
       );
@@ -268,7 +268,7 @@ try {
       });
       await galleryPage.waitForFunction(() => {
         const images = Array.from(document.querySelectorAll('#portfolio .gallery img'));
-        return images.length === 12 && images.every((img) => img.complete && img.naturalWidth > 0);
+        return images.length === 14 && images.every((img) => img.complete && img.naturalWidth > 0);
       }, null, { timeout: 15000 });
       assert.equal(
         await galleryPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
@@ -282,7 +282,7 @@ try {
       }
       await galleryPage.close();
     }
-    console.log('Profito 12-image gallery decode, language and responsive tests passed');
+    console.log('Profito 14-image gallery decode, language and responsive tests passed');
   }
   if (production) {
     // The existing measurement assertions below explicitly use Polish copy.

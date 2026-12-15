@@ -260,10 +260,12 @@
         <figure><img src="assets/work_106.jpg" loading="lazy" alt="Renovation tools and materials" data-i18n-alt="gallery_6_alt"><figcaption data-i18n="gallery_6">Project preparation</figcaption></figure>
         <figure><img src="assets/work_111.jpg" loading="lazy" alt="Materials prepared for installation" data-i18n-alt="gallery_7_alt"><figcaption data-i18n="gallery_7">Installation work</figcaption></figure>
         <figure><img src="assets/work_151.jpg" loading="lazy" alt="Completed project detail" data-i18n-alt="gallery_8_alt"><figcaption data-i18n="gallery_8">Finished result</figcaption></figure>
-        <figure><img src="assets/work_116.jpg" loading="lazy" alt="Bathroom with bath and shower" data-i18n-alt="gallery_9_alt"><figcaption data-i18n="gallery_9">Bathroom finish</figcaption></figure>
-        <figure><img src="assets/work_267.jpg" loading="lazy" alt="Interior joinery and finishing detail" data-i18n-alt="gallery_10_alt"><figcaption data-i18n="gallery_10">Joinery detail</figcaption></figure>
-        <figure><img src="assets/work_063.jpg" loading="lazy" alt="Timber garden structure under construction" data-i18n-alt="gallery_11_alt"><figcaption data-i18n="gallery_11">Garden structure</figcaption></figure>
-        <figure><img src="assets/work_294.jpg" loading="lazy" alt="Bathtub and timber panelling detail" data-i18n-alt="gallery_12_alt"><figcaption data-i18n="gallery_12">Bathroom detail</figcaption></figure>
+        <figure><img src="assets/work_044.jpg" loading="lazy" alt="Fresh concrete in square formwork" data-i18n-alt="gallery_9_alt"><figcaption data-i18n="gallery_9">Concrete preparation</figcaption></figure>
+        <figure><img src="assets/work_062.jpg" loading="lazy" alt="Dark timber cladding and work in progress beside a building" data-i18n-alt="gallery_10_alt"><figcaption data-i18n="gallery_10">Exterior cladding</figcaption></figure>
+        <figure><img src="assets/work_152.jpg" loading="lazy" alt="Exposed ground and masonry during preparation" data-i18n-alt="gallery_11_alt"><figcaption data-i18n="gallery_11">Groundwork detail</figcaption></figure>
+        <figure><img src="assets/work_229.jpg" loading="lazy" alt="Close view of roof tiles during inspection" data-i18n-alt="gallery_12_alt"><figcaption data-i18n="gallery_12">Roof condition</figcaption></figure>
+        <figure><img src="assets/work_239.jpg" loading="lazy" alt="Roof tiles and junction detail during inspection" data-i18n-alt="gallery_13_alt"><figcaption data-i18n="gallery_13">Roof junction</figcaption></figure>
+        <figure><img src="assets/work_258.jpg" loading="lazy" alt="Woodworking tools on a workbench" data-i18n-alt="gallery_14_alt"><figcaption data-i18n="gallery_14">Joinery workshop</figcaption></figure>
       </div>
     </section>
 
@@ -978,67 +980,91 @@
     const romaniaNames = {en:'Romania',pl:'Rumunia',de:'Rumänien',fr:'Roumanie',es:'Rumanía',ro:'România'};
     for (const language of Object.keys(romaniaNames)) translations[language].country_RO = romaniaNames[language];
 
-    // Preserve the reviewed historical gallery captions and extend them to Romanian.
+    // Curated additional public assets: factual captions in all six languages.
     const galleryExpansion = {
   "en": {
-    "gallery_9": "Bathroom finish",
-    "gallery_10": "Joinery detail",
-    "gallery_11": "Garden structure",
-    "gallery_12": "Bathroom detail",
-    "gallery_9_alt": "Bath and shower installation in a finished bathroom",
-    "gallery_10_alt": "Interior timber joinery and finishing detail",
-    "gallery_11_alt": "Timber garden structure under construction",
-    "gallery_12_alt": "Bathtub and timber wall panelling detail"
+    "gallery_9": "Concrete preparation",
+    "gallery_9_alt": "Fresh concrete in square formwork",
+    "gallery_10": "Exterior cladding",
+    "gallery_10_alt": "Dark timber cladding and work in progress beside a building",
+    "gallery_11": "Groundwork detail",
+    "gallery_11_alt": "Exposed ground and masonry during preparation",
+    "gallery_12": "Roof condition",
+    "gallery_12_alt": "Close view of roof tiles during inspection",
+    "gallery_13": "Roof junction",
+    "gallery_13_alt": "Roof tiles and junction detail during inspection",
+    "gallery_14": "Joinery workshop",
+    "gallery_14_alt": "Woodworking tools on a workbench"
   },
   "pl": {
-    "gallery_9": "Wykończenie łazienki",
-    "gallery_10": "Detal stolarski",
-    "gallery_11": "Konstrukcja ogrodowa",
-    "gallery_12": "Detal łazienki",
-    "gallery_9_alt": "Wanna i kabina prysznicowa w wykończonej łazience",
-    "gallery_10_alt": "Detal stolarki drewnianej i wykończenia wnętrza",
-    "gallery_11_alt": "Drewniana konstrukcja ogrodowa w trakcie budowy",
-    "gallery_12_alt": "Detal wanny i drewnianej okładziny ściennej"
-  },
-  "es": {
-    "gallery_9": "Acabado de baño",
-    "gallery_10": "Detalle de carpintería",
-    "gallery_11": "Estructura de jardín",
-    "gallery_12": "Detalle de baño",
-    "gallery_9_alt": "Bañera y ducha en un baño terminado",
-    "gallery_10_alt": "Detalle de carpintería de madera y acabados interiores",
-    "gallery_11_alt": "Estructura de madera para jardín en construcción",
-    "gallery_12_alt": "Detalle de bañera y revestimiento de madera"
+    "gallery_9": "Przygotowanie betonu",
+    "gallery_9_alt": "Świeży beton w kwadratowym szalunku",
+    "gallery_10": "Elewacja drewniana",
+    "gallery_10_alt": "Ciemna drewniana elewacja i prace przy budynku",
+    "gallery_11": "Detal robót ziemnych",
+    "gallery_11_alt": "Odsłonięty grunt i mur podczas przygotowań",
+    "gallery_12": "Stan dachu",
+    "gallery_12_alt": "Zbliżenie dachówek podczas oględzin",
+    "gallery_13": "Połączenie połaci",
+    "gallery_13_alt": "Dachówki i detal połączenia połaci podczas oględzin",
+    "gallery_14": "Warsztat stolarski",
+    "gallery_14_alt": "Narzędzia do obróbki drewna na stole roboczym"
   },
   "de": {
-    "gallery_9": "Badgestaltung",
-    "gallery_10": "Schreinerdetail",
-    "gallery_11": "Gartenkonstruktion",
-    "gallery_12": "Baddetail",
-    "gallery_9_alt": "Badewanne und Dusche in einem fertiggestellten Badezimmer",
-    "gallery_10_alt": "Detail einer Holzverkleidung im Innenbereich",
-    "gallery_11_alt": "Holzkonstruktion für den Garten im Bau",
-    "gallery_12_alt": "Detail einer Badewanne mit Holzverkleidung"
+    "gallery_9": "Betonvorbereitung",
+    "gallery_9_alt": "Frischer Beton in einer quadratischen Schalung",
+    "gallery_10": "Holzfassade",
+    "gallery_10_alt": "Dunkle Holzfassade und laufende Arbeiten am Gebäude",
+    "gallery_11": "Erdarbeiten im Detail",
+    "gallery_11_alt": "Freigelegter Boden und Mauerwerk bei der Vorbereitung",
+    "gallery_12": "Dachzustand",
+    "gallery_12_alt": "Nahaufnahme von Dachziegeln bei der Prüfung",
+    "gallery_13": "Dachanschluss",
+    "gallery_13_alt": "Dachziegel und Anschlussdetail bei der Prüfung",
+    "gallery_14": "Schreinerwerkstatt",
+    "gallery_14_alt": "Holzbearbeitungswerkzeuge auf einer Werkbank"
   },
   "fr": {
-    "gallery_9": "Finition de salle de bains",
-    "gallery_10": "Détail de menuiserie",
-    "gallery_11": "Structure de jardin",
-    "gallery_12": "Détail de salle de bains",
-    "gallery_9_alt": "Baignoire et douche dans une salle de bains aménagée",
-    "gallery_10_alt": "Détail de menuiserie et de finition intérieure",
-    "gallery_11_alt": "Structure de jardin en bois en cours de construction",
-    "gallery_12_alt": "Détail de baignoire et de lambris en bois"
+    "gallery_9": "Préparation du béton",
+    "gallery_9_alt": "Béton frais dans un coffrage carré",
+    "gallery_10": "Bardage extérieur",
+    "gallery_10_alt": "Bardage en bois foncé et travaux en cours près du bâtiment",
+    "gallery_11": "Détail du terrassement",
+    "gallery_11_alt": "Sol et maçonnerie dégagés pendant la préparation",
+    "gallery_12": "État de la toiture",
+    "gallery_12_alt": "Gros plan de tuiles lors de la vérification",
+    "gallery_13": "Jonction de toiture",
+    "gallery_13_alt": "Tuiles et détail de jonction lors de la vérification",
+    "gallery_14": "Atelier de menuiserie",
+    "gallery_14_alt": "Outils de travail du bois sur un établi"
+  },
+  "es": {
+    "gallery_9": "Preparación del hormigón",
+    "gallery_9_alt": "Hormigón fresco en un encofrado cuadrado",
+    "gallery_10": "Revestimiento exterior",
+    "gallery_10_alt": "Revestimiento de madera oscura y trabajos en curso junto al edificio",
+    "gallery_11": "Detalle de excavación",
+    "gallery_11_alt": "Terreno y mampostería expuestos durante la preparación",
+    "gallery_12": "Estado del tejado",
+    "gallery_12_alt": "Primer plano de tejas durante la inspección",
+    "gallery_13": "Encuentro de cubierta",
+    "gallery_13_alt": "Tejas y detalle del encuentro durante la inspección",
+    "gallery_14": "Taller de carpintería",
+    "gallery_14_alt": "Herramientas para madera sobre un banco de trabajo"
   },
   "ro": {
-    "gallery_9": "Finisaj de baie",
-    "gallery_10": "Detaliu de tâmplărie",
-    "gallery_11": "Structură de grădină",
-    "gallery_12": "Detaliu de baie",
-    "gallery_9_alt": "Cadă și duș într-o baie finisată",
-    "gallery_10_alt": "Detaliu de tâmplărie din lemn și finisaj interior",
-    "gallery_11_alt": "Structură din lemn pentru grădină în construcție",
-    "gallery_12_alt": "Detaliu de cadă și lambriu din lemn"
+    "gallery_9": "Pregătirea betonului",
+    "gallery_9_alt": "Beton proaspăt într-un cofraj pătrat",
+    "gallery_10": "Placare exterioară",
+    "gallery_10_alt": "Placare din lemn închis la culoare și lucrări lângă clădire",
+    "gallery_11": "Detaliu de terasament",
+    "gallery_11_alt": "Sol și zidărie descoperite în timpul pregătirii",
+    "gallery_12": "Starea acoperișului",
+    "gallery_12_alt": "Detaliu de țiglă în timpul verificării",
+    "gallery_13": "Îmbinare de acoperiș",
+    "gallery_13_alt": "Țigle și detaliu de îmbinare în timpul verificării",
+    "gallery_14": "Atelier de tâmplărie",
+    "gallery_14_alt": "Unelte pentru prelucrarea lemnului pe un banc de lucru"
   }
 };
     for (const language of Object.keys(galleryExpansion)) Object.assign(translations[language], galleryExpansion[language]);
