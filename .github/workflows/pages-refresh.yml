@@ -159,6 +159,7 @@ jobs:
           verify 'miarka/' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/miarka/"'
           verify 'local/' 'id="localSearchForm"'
           verify 'local/' 'rel="canonical" href="https://mattmurz.github.io/profito-systems.github.io/local/"'
+          verify 'agents/' 'Information for visitors and AI assistants'
           verify 'feedback-widget.js' 'profito.systems@gmail.com'
           verify 'feedback-widget.css' ':focus-visible'
           verify 'sitemap.xml' '<loc>https://mattmurz.github.io/profito-systems.github.io/miarka/</loc>'

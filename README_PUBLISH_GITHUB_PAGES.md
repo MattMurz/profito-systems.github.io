@@ -1,7 +1,7 @@
 # PROFITO SYSTEMS — public website and address register
 
 Status: BRAND CONFIRMED; post-rename Pages deployment and independent public HTTP verification passed.
-Updated: 2026-12-12 (release candidate; production publication remains separate). This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
+Updated: 2026-12-15 (unified release candidate; check the exact-commit CI and Pages deployment for publication status). This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
 
 ## Brand and identities
 
@@ -9,7 +9,7 @@ Updated: 2026-12-12 (release candidate; production publication remains separate)
 - Business contact: **profito.systems@gmail.com**.
 - Owner-confirmed target free website URL: **https://profito-systems.github.io/**. The desired address remains unchanged. The former organizational publishing arrangement no longer serves as a verified route; recovering the short host requires a separately verified ownership and migration plan. The longer project URL is a temporary technical address, not a new brand or target.
 - Previous publishing URL (before repository rename): **https://mattmurz.github.io/**. It is historical, not the intended business name.
-- Current Pages deployment URL: **https://mattmurz.github.io/profito-systems.github.io/**. GitHub Pages deployment succeeded on 9 December 2026 at 17:11:18 UTC, commit 78e261dec82c741c9e0798ca071e5e6b0d04af02, run 48358410112. A second deployment, commit 732df8aeef24fad0eaf41002e02c8d2efcecb2bc, run 48360434758, passed public HTTPS200 checks for Home, Miarka, Local, shared feedback assets and sitemap at 17:21:09 UTC on 9 December 2026. Legacy redirects remain unverified.
+- Current Pages deployment URL: **https://mattmurz.github.io/profito-systems.github.io/**. The last verified deployment before this release candidate was commit 31937d4a5c1cae92e5918870bda05885942a72a0, run 48361153978, with public HTTPS200 checks for Home, Miarka, Local, shared feedback assets and sitemap at 17:24 UTC on 9 December 2026. Legacy redirects remain unverified.
 - Historical custom-domain concept: **profito.systems**. Not the approved target; no domain purchase or DNS change is authorized.
 - A future .com address is NOT an approved near-term migration.
 - Final repository owner/layout for the full ecosystem is NOT YET DECIDED.
@@ -18,8 +18,8 @@ Updated: 2026-12-12 (release candidate; production publication remains separate)
 
 - Current canonical code repository: `MattMurz/profito-systems.github.io`, `main`, repository ID 1228192552. The owner renamed the same repository on 9 December 2026. Preserve its identity and history; recovering the target hostname is a separate administrative task.
 - Public routes relative to the publishing base: `./`, `./miarka/`, `./local/`. The release candidate also integrates the previously reviewed public information guide at `./agents/`; it is not yet a verified live route. Internal navigation and shared assets must also work under a project Pages path.
-- Main navigation follows the three recovered product areas: Miarka and planning, trades and crafts, and Profito Local. Keep the Polish product name Miarka across languages; subsidiary tools and contact remain accessible on the home page.
-- Built-in languages for Home, Miarka, Profito Local and feedback: EN, PL, DE, FR, ES. Historical prototypes also include Romanian; complete Romanian module and feedback coverage is not yet verified. Other languages may use the browser translation feature. Language and supported country selections are passed between modules; no external translation service or automatic upload of photos is required.
+- The homepage begins with four equal visitor choices: measurement and planning, trades and services, shops and suppliers (including local food), and local community. Existing tools and contact remain accessible. Keep the product name Miarka across languages.
+- Built-in languages for Home, Miarka, Profito Local and feedback: EN, PL, DE, FR, ES, RO. Romanian terminology recovered from Gemini prototypes was adapted to current interfaces and warnings. Language and country remain separate, with Romania added to local discovery. Explicit choices survive reload and pass between modules. Other languages may use browser translation; no external translation service or automatic photo upload is required.
 - A quote accepts only a fresh explicit area handoff from Miarka or a deliberately requested planner estimate; a direct visit must leave quote fields blank even while displaying the example estimate.
 - Use the existing GitHub Actions **Check Profito site** and **Deploy Profito to GitHub Pages** pipelines.
 - Canonical links, sitemap, robots and the stored marketing source use the URL returned by the successful current Pages deployment. The public HTTP gate has passed, so all five generated marketing offers may include the verified project URL. Manual approval remains mandatory; no ads have been published and paid campaigns remain disabled. Do not print new QR without separate verification.
