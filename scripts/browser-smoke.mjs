@@ -53,6 +53,12 @@ try {
     assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'GB', 'timezone should keep a Polish-language visitor in the UK market');
     assert.equal(await polishPage.locator('#tradeCountry').inputValue(), 'GB');
 
+    assert.equal(await polishPage.locator('#welcome .choice-card').count(), 4);
+    assert.equal(await polishPage.locator('main > .app-module:visible').count(), 0, 'home must show choices rather than every tool');
+    await polishPage.locator('#welcome a[href="#suppliers"]').click();
+    assert.equal(await polishPage.locator('#suppliers').isVisible(), true);
+    assert.equal(await polishPage.locator('#planner').isVisible(), false);
+    assert.equal(await polishPage.locator('#allChoices').isVisible(), true);
     await polishPage.locator('#supplierCountry').selectOption('PL');
     assert.equal(await polishPage.locator('#tradeCountry').inputValue(), 'PL', 'country selectors must stay synchronized');
     assert.equal(await polishPage.evaluate(() => localStorage.getItem('profitoCountry')), 'PL');
@@ -131,12 +137,18 @@ try {
       'the example estimate must still be visible');
     await quotePage.goto(origin + '/__site/index.html?area=invalid#quote');
     assert.equal(await quotePage.locator('#quoteWork').inputValue(), '', 'invalid measurement must not prefill a quote');
+    assert.equal(await quotePage.locator('#quote').isVisible(), true, 'direct quote deep link');
+    assert.equal(await quotePage.locator('#planner').isVisible(), false);
+    await quotePage.locator('header nav a[href="#planner"]').click();
+    assert.equal(await quotePage.locator('#planner').isVisible(), true);
     await quotePage.locator('#plannerArea').fill('4');
     await quotePage.locator('#tilePlannerForm button[type="submit"]').click();
     assert.match(await quotePage.locator('#quoteWork').inputValue(), /4 m²/,
       'an explicitly requested estimate still fills the quote');
-    await quotePage.goto(origin + '/__site/index.html');
-
+    await quotePage.goto(origin + '/__site/index.html#quote');
+    await quotePage.locator('#allChoices').click();
+    assert.equal(await quotePage.locator('#welcome').isVisible(), true);
+    await quotePage.locator('#welcome a[href="#quote"]').click();
     await quotePage.locator('#quoteName').fill('Ada Example');
     await quotePage.locator('#quotePhone').fill('+44 20 0000 0000');
     await quotePage.locator('#quoteArea').fill('TW3');
@@ -184,6 +196,17 @@ try {
     page.on('pageerror', (error) => failures.push(error.message));
     let detectorRequests = 0;
     await page.route('https://docs.opencv.org/**', (route) => { detectorRequests++; return route.abort(); });
+    if (production) {
+      await page.goto(origin + '/__site/index.html');
+      assert.equal(await page.locator('#welcome .choice-card:visible').count(), 4);
+      assert.equal(await page.locator('main > .app-module:visible').count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'homepage horizontal overflow');
+      await page.locator('#welcome a[href="#find-trade"]').click();
+      assert.equal(await page.locator('#find-trade').isVisible(), true);
+      assert.equal(await page.locator('#suppliers').isVisible(), false);
+      await page.goBack();
+      assert.equal(await page.locator('#welcome').isVisible(), true, 'browser back returns to choices');
+    }
     await page.goto(miarkaUrl);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'horizontal overflow');
     await page.getByText('Własny prostokąt', { exact: true }).click();

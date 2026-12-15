@@ -36,20 +36,52 @@
   </header>
 
   <main id="top" class="container">
-    <section class="hero">
+    <section class="hero" id="welcome">
       <p class="eyebrow" data-i18n="hero_eyebrow">Local work · practical tools · less waste</p>
-      <h1 data-i18n="hero_title">Practical tools for local work and everyday life</h1>
-      <p data-i18n="hero_text">Profito Systems combines renovation and repair services in West London with accessible browser tools for measuring, planning and finding nearby suppliers, craftspeople and growers. Our aim is to reduce unnecessary journeys, material waste and avoidable costs.</p>
+      <h1 data-i18n="choose_title">What are you looking for?</h1>
+      <p data-i18n="choose_intro">One place for people, practical tools, local services, shops and communities.</p>
+      <div class="hero-actions choice-grid">
+        <article class="choice-card">
+          <h2 data-i18n="choose_measure">Measure and plan</h2>
+          <p data-i18n="choose_measure_desc">Measure a photo, calculate an area or plan the materials and budget.</p>
+          <div class="choice-links">
+            <a class="btn-primary" href="./miarka/" data-i18n="nav_miarka" translate="no">Miarka</a>
+            <a class="btn-secondary" href="#calculator" data-i18n="nav_calculator">Area calculator</a>
+            <a class="btn-secondary" href="#planner" data-i18n="hero_plan">Plan a project</a>
+          </div>
+        </article>
+        <article class="choice-card">
+          <h2 data-i18n="choose_trades">Trades and services</h2>
+          <p data-i18n="choose_trades_desc">Find local tradespeople or explore Profito’s own practical services.</p>
+          <div class="choice-links">
+            <a class="btn-primary" href="#find-trade" data-i18n="choose_find_trade">Find a tradesperson</a>
+            <a class="btn-secondary" href="#services" data-i18n="nav_services">Our services</a>
+            <a class="btn-secondary" href="#portfolio" data-i18n="hero_work">See real work</a>
+            <a class="btn-secondary" href="#quote" data-i18n="hero_quote">Prepare a quote request</a>
+          </div>
+        </article>
+        <article class="choice-card">
+          <h2 data-i18n="choose_shops">Shops and suppliers</h2>
+          <p data-i18n="choose_shops_desc">Find materials, local shops, makers and growers near you.</p>
+          <div class="choice-links">
+            <a class="btn-primary" href="#suppliers" data-i18n="nav_suppliers">Local suppliers</a>
+            <a class="btn-secondary" href="./local/" data-i18n="choose_local_shops" id="localChoice">Find local shops</a>
+          </div>
+        </article>
+        <article class="choice-card">
+          <h2 data-i18n="choose_community">Local community</h2>
+          <p data-i18n="choose_community_desc">Discover local initiatives, repair and reuse, or suggest your business.</p>
+          <div class="choice-links">
+            <a class="btn-primary" href="./local/" data-i18n="local_open" id="communityChoice">Explore Profito Local</a>
+            <a class="btn-secondary" href="./local/#joinTitle" data-i18n="trade_partner_cta" id="joinChoice">Suggest your business to Profito Local</a>
+          </div>
+        </article>
+      </div>
+      <p class="welcome-mission" data-i18n="hero_text">Profito Systems combines renovation and repair services in West London with accessible browser tools for measuring, planning and finding nearby suppliers, craftspeople and growers. Our aim is to reduce unnecessary journeys, material waste and avoidable costs.</p>
       <p><strong data-i18n="hero_slogan">The closer you are, the less you pay</strong> <span data-i18n="hero_slogan_note">Local travel costs can be lower; no fixed discount or price is promised.</span></p>
       <p class="privacy-note" data-i18n="browser_translate_tip">Need another language? Use your browser’s Translate page feature. Availability depends on the browser.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="./miarka/" data-i18n="nav_miarka" translate="no">Miarka</a>
-        <a class="btn-secondary" href="#planner" data-i18n="hero_plan">Plan a project</a>
-        <a class="btn-secondary" href="#portfolio" data-i18n="hero_work">See real work</a>
-        <a class="btn-secondary" href="#services" data-i18n="nav_services">Services</a>
-      </div>
     </section>
-
+    <a id="allChoices" class="btn-secondary all-choices" href="#top" data-i18n="choose_back" hidden>Back to all choices</a>
 
     <section id="planner" class="app-module">
       <div class="section-heading">
@@ -165,7 +197,7 @@
       </div>
     </section>
 
-    <section class="app-module tool-card">
+    <section id="photo-measure" class="app-module tool-card">
       <div class="card">
         <p class="eyebrow" data-i18n="miarka_eyebrow">Browser tool</p>
         <h2 data-i18n="miarka_title">Photo measurement</h2>
@@ -652,6 +684,85 @@
     };
     for (const language of Object.keys(localCopy)) Object.assign(translations[language],localCopy[language]);
 
+    const choiceCopy = {
+  "en": {
+    "choose_title": "What are you looking for?",
+    "choose_intro": "One place for people, practical tools, local services, shops and communities.",
+    "choose_measure": "Measure and plan",
+    "choose_measure_desc": "Measure a photo, calculate an area or plan the materials and budget.",
+    "choose_trades": "Trades and services",
+    "choose_trades_desc": "Find local tradespeople or explore Profito’s own practical services.",
+    "choose_find_trade": "Find a tradesperson",
+    "choose_shops": "Shops and suppliers",
+    "choose_shops_desc": "Find materials, local shops, makers and growers near you.",
+    "choose_local_shops": "Find local shops",
+    "choose_community": "Local community",
+    "choose_community_desc": "Discover local initiatives, repair and reuse, or suggest your business.",
+    "choose_back": "Back to all choices"
+  },
+  "pl": {
+    "choose_title": "Czego szukasz?",
+    "choose_intro": "Jedno miejsce dla ludzi, praktycznych narzędzi, lokalnych usług, sklepów i społeczności.",
+    "choose_measure": "Pomiar i planowanie",
+    "choose_measure_desc": "Zmierz ze zdjęcia, oblicz powierzchnię lub zaplanuj materiały i budżet.",
+    "choose_trades": "Fachowcy i usługi",
+    "choose_trades_desc": "Znajdź lokalnych fachowców lub poznaj usługi samego Profito.",
+    "choose_find_trade": "Znajdź fachowca",
+    "choose_shops": "Sklepy i dostawcy",
+    "choose_shops_desc": "Znajdź materiały, lokalne sklepy, rzemieślników i rolników.",
+    "choose_local_shops": "Znajdź lokalne sklepy",
+    "choose_community": "Lokalna społeczność",
+    "choose_community_desc": "Odkryj lokalne inicjatywy, naprawy i ponowne użycie lub zgłoś swoją działalność.",
+    "choose_back": "Wróć do wszystkich możliwości"
+  },
+  "de": {
+    "choose_title": "Wonach suchen Sie?",
+    "choose_intro": "Ein Ort für Menschen, praktische Werkzeuge, lokale Dienste, Geschäfte und Gemeinschaften.",
+    "choose_measure": "Messen und planen",
+    "choose_measure_desc": "Fotos vermessen, Flächen berechnen oder Material und Budget planen.",
+    "choose_trades": "Handwerk und Dienstleistungen",
+    "choose_trades_desc": "Finden Sie Handwerker in Ihrer Nähe oder entdecken Sie die Dienste von Profito.",
+    "choose_find_trade": "Handwerker finden",
+    "choose_shops": "Geschäfte und Lieferanten",
+    "choose_shops_desc": "Finden Sie Material, lokale Geschäfte, Hersteller und Erzeuger.",
+    "choose_local_shops": "Lokale Geschäfte finden",
+    "choose_community": "Lokale Gemeinschaft",
+    "choose_community_desc": "Entdecken Sie Initiativen, Reparatur und Wiederverwendung oder schlagen Sie Ihr Unternehmen vor.",
+    "choose_back": "Zurück zu allen Möglichkeiten"
+  },
+  "fr": {
+    "choose_title": "Que recherchez-vous ?",
+    "choose_intro": "Un seul endroit pour les personnes, les outils pratiques, les services, les commerces et la vie locale.",
+    "choose_measure": "Mesurer et planifier",
+    "choose_measure_desc": "Mesurez sur une photo, calculez une surface ou planifiez matériaux et budget.",
+    "choose_trades": "Artisans et services",
+    "choose_trades_desc": "Trouvez des artisans proches ou découvrez les services de Profito.",
+    "choose_find_trade": "Trouver un artisan",
+    "choose_shops": "Commerces et fournisseurs",
+    "choose_shops_desc": "Trouvez des matériaux, commerces, créateurs et producteurs locaux.",
+    "choose_local_shops": "Trouver des commerces locaux",
+    "choose_community": "Communauté locale",
+    "choose_community_desc": "Découvrez les initiatives, la réparation et le réemploi ou proposez votre activité.",
+    "choose_back": "Retour à tous les choix"
+  },
+  "es": {
+    "choose_title": "¿Qué estás buscando?",
+    "choose_intro": "Un solo lugar para las personas, las herramientas prácticas, los servicios, los comercios y las comunidades locales.",
+    "choose_measure": "Medir y planificar",
+    "choose_measure_desc": "Mide desde una foto, calcula superficies o planifica materiales y presupuesto.",
+    "choose_trades": "Profesionales y servicios",
+    "choose_trades_desc": "Encuentra profesionales cercanos o descubre los servicios de Profito.",
+    "choose_find_trade": "Encontrar un profesional",
+    "choose_shops": "Comercios y proveedores",
+    "choose_shops_desc": "Encuentra materiales, tiendas, artesanos y productores locales.",
+    "choose_local_shops": "Encontrar comercios locales",
+    "choose_community": "Comunidad local",
+    "choose_community_desc": "Descubre iniciativas, reparación y reutilización o sugiere tu negocio.",
+    "choose_back": "Volver a todas las opciones"
+  }
+};
+    for (const language of Object.keys(choiceCopy)) Object.assign(translations[language], choiceCopy[language]);
+
     let currentLang = 'en';
 
     function t(key) {
@@ -775,9 +886,11 @@
     function updateModuleLinks() {
       const query = '?lang=' + encodeURIComponent(currentLang) + '&country=' + encodeURIComponent(currentCountry);
       for (const anchor of document.querySelectorAll('a[href^="./miarka/"]')) anchor.href = './miarka/' + query;
-      for (const id of ['localHubNav','localHubOpen']) { const anchor = document.getElementById(id); if (anchor) anchor.href = './local/' + query; }
-      const partnerLink = document.getElementById('localPartnerOpen');
-      if (partnerLink) partnerLink.href = './local/' + query + '#joinTitle';
+      for (const id of ['localHubNav','localHubOpen','localChoice','communityChoice']) { const anchor = document.getElementById(id); if (anchor) anchor.href = './local/' + query; }
+      for (const id of Array.of('localPartnerOpen', 'joinChoice')) {
+        const partnerLink = document.getElementById(id);
+        if (partnerLink) partnerLink.href = './local/' + query + '#joinTitle';
+      }
     }
 
     function setLanguage(lang, persist = false) {
@@ -1032,7 +1145,7 @@
       const postcode = document.getElementById('plannerPostcode').value.trim();
       if (postcode) document.getElementById('supplierArea').value = postcode;
       buildSupplierLinks();
-      document.getElementById('suppliers').scrollIntoView({ behavior: 'smooth' });
+      window.location.hash = 'suppliers';
     });
 
     document.getElementById('tradeSearchButton').addEventListener('click', function () {
@@ -1058,6 +1171,25 @@
 
     // The example estimate is a preview, not the customer's quote request.
     renderPlannerEstimate(hasValidMeasurement);
+
+    // One entry screen; reveal only the requested existing tool, without destroying form state.
+    // Ordinary hash links remain shareable and all sections remain available if JavaScript is unavailable.
+    const modules = Array.from(document.querySelectorAll('main > section.app-module'));
+    function showSelectedModule(scroll = false) {
+      const hash = window.location.hash.slice(1);
+      let target = hash ? document.getElementById(hash) : null;
+      if (!hash && hasValidMeasurement) target = document.getElementById('planner');
+      const selected = target && target.closest('section.app-module');
+      document.getElementById('welcome').hidden = Boolean(selected);
+      document.getElementById('allChoices').hidden = !selected;
+      for (const module of modules) module.hidden = module !== selected;
+      if (scroll) {
+        if (selected) (target || selected).scrollIntoView({ block: 'start' });
+        else document.getElementById('top').scrollIntoView({ block: 'start' });
+      }
+    }
+    window.addEventListener('hashchange', () => showSelectedModule(true));
+    showSelectedModule(Boolean(window.location.hash || hasValidMeasurement));
   </script>
 
   <script src="./feedback-widget.js" defer></script>
