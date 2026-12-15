@@ -192,7 +192,7 @@ if (!localizationScript.includes('navigator.languages')) throw new Error('Homepa
 if (!localizationScript.includes("localStorage.setItem(languageStorageKey")) throw new Error('Homepage must remember a manual language choice.');
 if (!localizationScript.includes('setLanguage(detectPreferredLanguage())')) throw new Error('Homepage must initialize from the preferred language.');
 
-const supportedCountries = Array.of('GB', 'PL', 'DE', 'FR', 'ES');
+const supportedCountries = Array.of('GB', 'PL', 'DE', 'FR', 'ES', 'RO');
 for (const country of supportedCountries) {
   const optionCount = Array.from(indexHtml.matchAll(new RegExp('data-country-label="' + country + '"', 'g'))).length;
   if (optionCount !== 2) throw new Error(`Homepage must expose ${country} in both country selectors.`);

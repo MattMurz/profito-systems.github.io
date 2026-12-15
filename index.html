@@ -222,6 +222,7 @@
               <option value="DE" data-country-label="DE">Germany</option>
               <option value="FR" data-country-label="FR">France</option>
               <option value="ES" data-country-label="ES">Spain</option>
+              <option value="RO" data-country-label="RO">Romania</option>
             </select>
           </div>
           <div class="input-group supplier-input">
@@ -291,6 +292,7 @@
                 <option value="DE" data-country-label="DE">Germany</option>
                 <option value="FR" data-country-label="FR">France</option>
                 <option value="ES" data-country-label="ES">Spain</option>
+              <option value="RO" data-country-label="RO">Romania</option>
               </select>
             </div>
             <div class="input-group">
@@ -969,6 +971,9 @@
   "choose_back": "Înapoi la toate opțiunile"
 };
 
+    const romaniaNames = {en:'Romania',pl:'Rumunia',de:'Rumänien',fr:'Roumanie',es:'Rumanía',ro:'România'};
+    for (const language of Object.keys(romaniaNames)) translations[language].country_RO = romaniaNames[language];
+
     let currentLang = 'en';
 
     function t(key) {
@@ -1011,7 +1016,8 @@
       PL: { searchName: 'Poland', defaultArea: '00-001', timeZones: Array.of('Europe/Warsaw') },
       DE: { searchName: 'Germany', defaultArea: '10115', timeZones: Array.of('Europe/Berlin', 'Europe/Busingen') },
       FR: { searchName: 'France', defaultArea: '75001', timeZones: Array.of('Europe/Paris') },
-      ES: { searchName: 'Spain', defaultArea: '28001', timeZones: Array.of('Europe/Madrid', 'Atlantic/Canary') }
+      ES: { searchName: 'Spain', defaultArea: '28001', timeZones: Array.of('Europe/Madrid', 'Atlantic/Canary') },
+      RO: { searchName: 'Romania', defaultArea: 'București', timeZones: Array.of('Europe/Bucharest') }
     };
     let currentCountry = 'GB';
 
@@ -1268,7 +1274,8 @@
       pl: 'pl-PL',
       de: 'de-DE',
       fr: 'fr-FR',
-      es: 'es-ES'
+      es: 'es-ES',
+      ro: 'ro-RO'
     };
 
     const tradeSearchTerms = {
@@ -1276,7 +1283,8 @@
       PL: { tiler: 'glazurnik', painter: 'malarz', flooring: 'montaż podłóg', repairs: 'naprawy remontowe' },
       DE: { tiler: 'Fliesenleger', painter: 'Maler', flooring: 'Bodenleger', repairs: 'Handwerker Reparaturen' },
       FR: { tiler: 'carreleur', painter: 'peintre décorateur', flooring: 'poseur de sol', repairs: 'réparations habitat' },
-      ES: { tiler: 'alicatador', painter: 'pintor decorador', flooring: 'instalador de suelos', repairs: 'reparaciones hogar' }
+      ES: { tiler: 'alicatador', painter: 'pintor decorador', flooring: 'instalador de suelos', repairs: 'reparaciones hogar' },
+      RO: { tiler: 'montator gresie faianță', painter: 'zugrav decorator', flooring: 'montator pardoseli', repairs: 'reparații locuințe' }
     };
 
     function formatTranslation(key, values = {}) {

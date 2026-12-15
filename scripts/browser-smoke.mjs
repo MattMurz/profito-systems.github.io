@@ -139,6 +139,16 @@ try {
     await romanianPage.locator('#profitoFeedbackOpen').click();
     assert.equal(await romanianPage.locator('#profitoFeedbackTitle').textContent(), 'Contribuie la dezvoltarea Profito Systems');
     await romanianPage.close();
+    const romaniaPage = await browser.newPage({ locale: 'en-GB', timezoneId: 'Europe/Bucharest' });
+    await romaniaPage.goto(origin + '/__site/');
+    assert.equal(await romaniaPage.locator('html').getAttribute('lang'), 'en');
+    assert.equal(await romaniaPage.locator('#supplierCountry').inputValue(), 'RO');
+    await romaniaPage.locator('#localHubNav').click();
+    assert.equal(await romaniaPage.locator('#localCountry').inputValue(), 'RO');
+    await romaniaPage.locator('#localArea').fill('București');
+    await romaniaPage.locator('#localSearchForm button[type="submit"]').click();
+    assert.ok(decodeURIComponent(await romaniaPage.locator('#localMapsLink').getAttribute('href')).includes('Romania'));
+    await romaniaPage.close();
     console.log('Romanian device language, UK country, local food, Miarka and feedback PASS');
 
     const frenchPage = await browser.newPage({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 390, height: 844 } });

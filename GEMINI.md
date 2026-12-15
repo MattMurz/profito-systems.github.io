@@ -45,3 +45,8 @@ This public file is project guidance for Gemini CLI and other coding assistants 
 - Run npm run check and the existing browser tests when available. Verify desktop and mobile usability, direct URLs, accessibility, copy accuracy and public privacy.
 - Use a draft pull request for review. Deployment remains a distinct, owner-approved release step.
 - Protect the existing public service and contact flow, especially the current /miarka/ and /local/ routes.
+
+
+## Unified localization — 15 December 2026
+
+Recovered the Romanian terminology from historical Gemini Multi_L, Mobile-First and Unified Platform prototypes, adapting it to the current safe product rather than replacing validated measurement code. Home, Miarka, Local and feedback now include Romanian alongside EN, PL, DE, FR and ES. Language and market are separate; Romania is supported for map searches while UK estimates remain explicitly GBP benchmarks, not converted or live local prices. The old ConTech repository is retired. Do not copy historical fixed discounts, payment promises, private customer data, or prototype geometry over verified current implementation. The current site is the sole public product.

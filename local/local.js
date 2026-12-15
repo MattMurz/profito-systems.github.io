@@ -275,10 +275,10 @@
   let lang = (navigator.languages || [navigator.language]).map(supportedLanguage).find(Boolean) || 'en';
   const parameters = new URLSearchParams(location.search);
   const requested = parameters.get('lang');
-  const countries = {GB:'United Kingdom',PL:'Poland',DE:'Germany',FR:'France',ES:'Spain'};
-  const areas = {GB:'Brentford',PL:'Warszawa',DE:'Berlin',FR:'Paris',ES:'Madrid'};
+  const countries = {GB:'United Kingdom',PL:'Poland',DE:'Germany',FR:'France',ES:'Spain',RO:'Romania'};
+  const areas = {GB:'Brentford',PL:'Warszawa',DE:'Berlin',FR:'Paris',ES:'Madrid',RO:'București'};
   const countryLabels = {en:'Country',pl:'Kraj',de:'Land',fr:'Pays',es:'País',ro:'Țară'};
-  const zones = { 'Europe/London':'GB','Europe/Warsaw':'PL','Europe/Berlin':'DE','Europe/Busingen':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES' };
+  const zones = { 'Europe/London':'GB','Europe/Warsaw':'PL','Europe/Berlin':'DE','Europe/Busingen':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Bucharest':'RO' };
   const requestedCountry = parameters.get('country');
   const browserCountry = String(navigator.language || '').split('-').pop().toUpperCase();
   let zoneCountry;
@@ -304,7 +304,7 @@
     let displayNames;
     try { displayNames = new Intl.DisplayNames([lang], {type:'region'}); } catch (error) { /* English names remain available */ }
     for (const option of $('localCountry').options) option.textContent = displayNames ? displayNames.of(option.value) : countries[option.value];
-    const suggestions = {GB:['Brentford','Ealing','Hounslow','Isleworth','Chiswick','Hanwell','Perivale','Hayes'],PL:['Warszawa','Kraków','Wrocław','Poznań'],DE:['Berlin','Hamburg','München','Köln'],FR:['Paris','Lyon','Marseille','Lille'],ES:['Madrid','Barcelona','Valencia','Sevilla']};
+    const suggestions = {GB:['Brentford','Ealing','Hounslow','Isleworth','Chiswick','Hanwell','Perivale','Hayes'],PL:['Warszawa','Kraków','Wrocław','Poznań'],DE:['Berlin','Hamburg','München','Köln'],FR:['Paris','Lyon','Marseille','Lille'],ES:['Madrid','Barcelona','Valencia','Sevilla'],RO:['București','Cluj-Napoca','Iași','Timișoara']};
     $('localAreas').replaceChildren(...suggestions[country].map(value => { const option = document.createElement('option'); option.value = value; return option; }));
     for (const element of document.querySelectorAll('[data-t]')) {
       const text = words[lang][element.dataset.t];
