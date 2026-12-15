@@ -234,6 +234,8 @@
   try { zoneCountry = zones[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (error) { /* locale fallback */ }
   let country = Object.hasOwn(countries, requestedCountry) ? requestedCountry : zoneCountry || (Object.hasOwn(countries, browserCountry) ? browserCountry : 'GB');
   $('localArea').value = areas[country];
+  const requestedCategory = parameters.get('category');
+  if (Object.hasOwn(queries, requestedCategory)) $('localCategory').value = requestedCategory;
   if (supportedLanguage(requested)) lang = supportedLanguage(requested);
   const searchStatus = $('localSearchStatus');
   const suggestStatus = $('localSuggestStatus');

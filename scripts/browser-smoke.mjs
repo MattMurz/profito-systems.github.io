@@ -54,6 +54,17 @@ try {
     assert.equal(await polishPage.locator('#tradeCountry').inputValue(), 'GB');
 
     assert.equal(await polishPage.locator('#welcome .choice-card').count(), 4);
+    const localEntry = await polishPage.locator('#localChoice').getAttribute('href');
+    assert.equal(new URL(localEntry, origin + '/__site/').searchParams.get('category'), 'shops');
+    assert.equal(new URL(await polishPage.locator('#foodChoice').getAttribute('href'), origin + '/__site/').searchParams.get('category'), 'produce');
+    assert.equal(new URL(await polishPage.locator('#communityChoice').getAttribute('href'), origin + '/__site/').searchParams.get('category'), 'community');
+    await polishPage.locator('#localChoice').click();
+    await polishPage.locator('#localCategory').waitFor({ state: 'visible' });
+    assert.equal(await polishPage.locator('#localCategory').inputValue(), 'shops');
+    assert.equal(await polishPage.locator('#localLanguage').inputValue(), 'pl');
+    assert.equal(await polishPage.locator('#localCountry').inputValue(), 'GB');
+    await polishPage.goBack();
+    await polishPage.locator('#welcome').waitFor({ state: 'visible' });
     assert.equal(await polishPage.locator('main > .app-module:visible').count(), 0, 'home must show choices rather than every tool');
     await polishPage.locator('#welcome a[href="#suppliers"]').click();
     await polishPage.locator('#suppliers').waitFor({ state: 'visible' });

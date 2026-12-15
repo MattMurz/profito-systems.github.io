@@ -65,14 +65,15 @@
           <p data-i18n="choose_shops_desc">Find materials, local shops, makers and growers near you.</p>
           <div class="choice-links">
             <a class="btn-primary" href="#suppliers" data-i18n="nav_suppliers">Local suppliers</a>
-            <a class="btn-secondary" href="./local/" data-i18n="choose_local_shops" id="localChoice">Find local shops</a>
+            <a class="btn-secondary" href="./local/?category=shops#localSearchForm" data-i18n="choose_local_shops" id="localChoice">Find local shops</a>
+            <a class="btn-secondary" href="./local/?category=produce#localSearchForm" data-i18n="choose_local_food" id="foodChoice">Find local food</a>
           </div>
         </article>
         <article class="choice-card">
           <h2 data-i18n="choose_community">Local community</h2>
           <p data-i18n="choose_community_desc">Discover local initiatives, repair and reuse, or suggest your business.</p>
           <div class="choice-links">
-            <a class="btn-primary" href="./local/" data-i18n="local_open" id="communityChoice">Explore Profito Local</a>
+            <a class="btn-primary" href="./local/?category=community#localSearchForm" data-i18n="local_open" id="communityChoice">Explore Profito Local</a>
             <a class="btn-secondary" href="./local/#joinTitle" data-i18n="trade_partner_cta" id="joinChoice">Suggest your business to Profito Local</a>
           </div>
         </article>
@@ -696,6 +697,7 @@
     "choose_shops": "Shops and suppliers",
     "choose_shops_desc": "Find materials, local shops, makers and growers near you.",
     "choose_local_shops": "Find local shops",
+    "choose_local_food": "Find local food",
     "choose_community": "Local community",
     "choose_community_desc": "Discover local initiatives, repair and reuse, or suggest your business.",
     "choose_back": "Back to all choices"
@@ -711,6 +713,7 @@
     "choose_shops": "Sklepy i dostawcy",
     "choose_shops_desc": "Znajdź materiały, lokalne sklepy, rzemieślników i rolników.",
     "choose_local_shops": "Znajdź lokalne sklepy",
+    "choose_local_food": "Znajdź lokalną żywność",
     "choose_community": "Lokalna społeczność",
     "choose_community_desc": "Odkryj lokalne inicjatywy, naprawy i ponowne użycie lub zgłoś swoją działalność.",
     "choose_back": "Wróć do wszystkich możliwości"
@@ -726,6 +729,7 @@
     "choose_shops": "Geschäfte und Lieferanten",
     "choose_shops_desc": "Finden Sie Material, lokale Geschäfte, Hersteller und Erzeuger.",
     "choose_local_shops": "Lokale Geschäfte finden",
+    "choose_local_food": "Lokale Lebensmittel finden",
     "choose_community": "Lokale Gemeinschaft",
     "choose_community_desc": "Entdecken Sie Initiativen, Reparatur und Wiederverwendung oder schlagen Sie Ihr Unternehmen vor.",
     "choose_back": "Zurück zu allen Möglichkeiten"
@@ -741,6 +745,7 @@
     "choose_shops": "Commerces et fournisseurs",
     "choose_shops_desc": "Trouvez des matériaux, commerces, créateurs et producteurs locaux.",
     "choose_local_shops": "Trouver des commerces locaux",
+    "choose_local_food": "Trouver des produits alimentaires locaux",
     "choose_community": "Communauté locale",
     "choose_community_desc": "Découvrez les initiatives, la réparation et le réemploi ou proposez votre activité.",
     "choose_back": "Retour à tous les choix"
@@ -756,6 +761,7 @@
     "choose_shops": "Comercios y proveedores",
     "choose_shops_desc": "Encuentra materiales, tiendas, artesanos y productores locales.",
     "choose_local_shops": "Encontrar comercios locales",
+    "choose_local_food": "Encontrar alimentos locales",
     "choose_community": "Comunidad local",
     "choose_community_desc": "Descubre iniciativas, reparación y reutilización o sugiere tu negocio.",
     "choose_back": "Volver a todas las opciones"
@@ -886,7 +892,11 @@
     function updateModuleLinks() {
       const query = '?lang=' + encodeURIComponent(currentLang) + '&country=' + encodeURIComponent(currentCountry);
       for (const anchor of document.querySelectorAll('a[href^="./miarka/"]')) anchor.href = './miarka/' + query;
-      for (const id of ['localHubNav','localHubOpen','localChoice','communityChoice']) { const anchor = document.getElementById(id); if (anchor) anchor.href = './local/' + query; }
+      for (const id of ['localHubNav','localHubOpen']) { const anchor = document.getElementById(id); if (anchor) anchor.href = './local/' + query; }
+      for (const [id, category] of Object.entries({localChoice:'shops', foodChoice:'produce', communityChoice:'community'})) {
+        const link = document.getElementById(id);
+        if (link) link.href = './local/' + query + '&category=' + encodeURIComponent(category) + '#localSearchForm';
+      }
       for (const id of Array.of('localPartnerOpen', 'joinChoice')) {
         const partnerLink = document.getElementById(id);
         if (partnerLink) partnerLink.href = './local/' + query + '#joinTitle';
