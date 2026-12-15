@@ -9,7 +9,7 @@ for (const page of [html, miarka]) {
   assert.match(page, /src="\.\.?\/feedback-widget\.js" defer/);
   assert.match(page, /mailto:profito\.systems@gmail\.com/);
 }
-for (const language of ['en','pl','de','fr','es']) assert.ok(widget.includes('    '+language+': {'), 'Missing language: '+language);
+for (const language of ['en','pl','de','fr','es','ro']) assert.ok(widget.includes('    '+language+': {'), 'Missing language: '+language);
 for (const token of ['dialog.showModal','aria-live','aria-labelledby','reportValidity',
   'window.location.pathname','encodeURIComponent','mailto:', 'navigator.clipboard.writeText']) {
   assert.ok(widget.includes(token), 'Missing safe feedback behaviour: ' + token);

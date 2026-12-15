@@ -594,19 +594,165 @@
       "Brak": "Ninguna"
     }
   };
-  const supported = ['en','pl','de','fr','es'];
+  additionalLanguages.ro = {
+  "Wróć na stronę główną Profito Systems": "Înapoi la pagina principală Profito Systems",
+  "Wróć do Profito Systems": "Înapoi la Profito Systems",
+  "Potrzebujesz innego języka? Użyj funkcji tłumaczenia strony w przeglądarce.": "Ai nevoie de altă limbă? Folosește funcția de traducere a paginii din browser.",
+  "Pomiar ze zdjęcia · wersja 2": "Măsurare din fotografie · versiunea 2",
+  "Miarka — Profito Systems": "Miarka — Profito Systems",
+  "Karta, kartka, cegła w ścianie, płytka albo własny przedmiot: wybierz znany wymiar, wskaż wzorzec i zmierz powierzchnię ze zdjęcia. Pomiar ręczny działa także bez modułu automatycznego.": "Folosește un card, o coală, o cărămidă, o placă sau un obiect cu dimensiuni cunoscute. Marchează reperul, apoi estimează dimensiunile din fotografie. Măsurarea manuală funcționează fără detectare automată.",
+  "Wybierz wzorzec": "Alege un obiect de referință",
+  "przedmiot o znanych wymiarach": "un obiect cu dimensiuni cunoscute",
+  "Zrób zdjęcie": "Fă o fotografie",
+  "wzorzec i mierzona powierzchnia powinny leżeć na tej samej płaszczyźnie": "reperul și zona măsurată trebuie să fie în același plan",
+  "Skalibruj i zmierz": "Calibrează și măsoară",
+  "narożniki prostokąta lub znany odcinek, potem dwa boki powierzchni": "marchează patru colțuri sau un segment cunoscut, apoi două laturi ale suprafeței",
+  "Krok 1": "Pasul 1",
+  "Co masz pod ręką?": "Ce poți folosi ca reper?",
+  "Nie musisz używać A4. Najlepszy jest płaski prostokąt o dokładnie znanym rozmiarze.": "Nu este necesară o coală A4. Cel mai potrivit este un dreptunghi plat cu dimensiuni cunoscute exact.",
+  "Wybór przedmiotu referencyjnego": "Selectează obiectul de referință",
+  "Kartka A4": "Coală A4",
+  "Karta standardowa ID-1": "Card standard ID-1",
+  "Kartka A5": "Coală A5",
+  "Cegła": "Cărămidă",
+  "wybierz format i widoczną ścianę": "alege formatul și fața vizibilă",
+  "Pustak lub płytka": "Bloc sau placă",
+  "wpisz rzeczywiste wymiary widocznej powierzchni": "introdu dimensiunile reale ale feței vizibile",
+  "Własny prostokąt": "Dreptunghi propriu",
+  "książka, pudełko, telefon bez etui — znane dwa boki": "carte, cutie sau telefon fără husă — ambele dimensiuni trebuie cunoscute",
+  "Znany odcinek": "Segment de lungime cunoscută",
+  "linijka, moneta albo inny znany wymiar · zdjęcie na wprost": "riglă, monedă sau altă lungime cunoscută · fotografie frontală",
+  "Format i widoczna powierzchnia cegły": "Formatul cărămizii și fața vizibilă",
+  "UK — długie lico 215 × 65 mm": "UK — față lungă 215 × 65 mm",
+  "UK — powierzchnia 215 × 102,5 mm": "UK — față superioară 215 × 102,5 mm",
+  "UK — krótkie lico 102,5 × 65 mm": "UK — față scurtă 102,5 × 65 mm",
+  "PL format 250 — długie lico 250 × 65 mm": "PL 250 — față lungă 250 × 65 mm",
+  "PL format 250 — powierzchnia 250 × 120 mm": "PL 250 — față superioară 250 × 120 mm",
+  "PL format 250 — krótkie lico 120 × 65 mm": "PL 250 — față scurtă 120 × 65 mm",
+  "Pierwszy bok w mm": "Prima latură în mm",
+  "Drugi bok w mm": "A doua latură în mm",
+  "znany wymiar": "dimensiune cunoscută",
+  "Długość odcinka w mm": "Lungime cunoscută în mm",
+  "np. odcinek linijki": "de ex. un segment de riglă",
+  "Użyj pustej karty lojalnościowej, podarunkowej lub dostępowej w formacie ID-1. Wskaż przecięcia prostych krawędzi, pomijając zaokrąglenia. Nie fotografuj danych karty płatniczej ani dokumentu tożsamości.": "Folosește un card de fidelitate, cadou sau acces fără date, în format ID-1. Marchează intersecțiile muchiilor drepte, ignorând colțurile rotunjite. Nu fotografia carduri bancare sau acte de identitate.",
+  "Krok 2": "Pasul 2",
+  "Dodaj zdjęcie": "Adaugă o fotografie",
+  "Cały wzorzec musi być widoczny, a jego cztery narożniki powinny być czytelne. Im bliżej tej samej płaszczyzny znajduje się mierzony fragment, tym sensowniejszy będzie wynik.": "Întregul reper și cele patru colțuri trebuie să fie vizibile. Măsurarea este relevantă numai dacă reperul și zona măsurată sunt în același plan fizic.",
+  "Wybierz z galerii": "Alege din galerie",
+  "Nie wybrano zdjęcia": "Nicio fotografie selectată",
+  "Wypróbuj wzorzec A4": "Încearcă exemplul A4",
+  "Wykryj wzorzec automatycznie": "Detectează automat reperul",
+  "Wskaż 4 narożniki ręcznie": "Marchează manual 4 colțuri",
+  "Wybierz wzorzec i dodaj zdjęcie.": "Alege un reper și adaugă o fotografie.",
+  "Podgląd kalibracji": "Previzualizare calibrare",
+  "Klikalny podgląd": "Previzualizare interactivă",
+  "Zdjęcie i punkty pomiarowe": "Fotografie și puncte de măsurare",
+  "Powiększenie zdjęcia": "Comenzi de zoom pentru fotografie",
+  "Pomniejsz zdjęcie": "Micșorează",
+  "Powiększ zdjęcie": "Mărește",
+  "Dopasuj": "Potrivește imaginea",
+  "Cofnij punkt": "Anulează punctul",
+  "Po wykryciu wzorca wybierz pomiar szerokości lub wysokości i wskaż dwa punkty.": "După detectarea reperului, alege lățimea sau înălțimea și marchează două puncte.",
+  "Kontrola perspektywy": "Verificarea perspectivei",
+  "Wyprostowany wzorzec": "Reper rectificat",
+  "Krok 3": "Pasul 3",
+  "Zmierz powierzchnię": "Măsoară suprafața",
+  "Najpierw skalibruj wzorzec.": "Calibrează mai întâi reperul.",
+  "Wzorzec i mierzone punkty muszą leżeć na jednej płaszczyźnie. Karta na podłodze nie skaluje ściany. Sprawdź jeden znany wymiar przed użyciem wyniku.": "Reperul și punctele măsurate trebuie să fie în același plan. Un card pe podea nu calibrează un perete. Verifică o dimensiune cunoscută înainte de a folosi estimarea.",
+  "Zmierz szerokość": "Măsoară lățimea",
+  "Zmierz wysokość": "Măsoară înălțimea",
+  "Wyczyść pomiary": "Șterge măsurătorile",
+  "Zamień boki wzorca 1–2 i 2–3": "Inversează laturile reperului 1–2 și 2–3",
+  "Zapisz zdjęcie z pomiarem": "Salvează fotografia adnotată",
+  "Szerokość": "Lățime",
+  "Wysokość": "Înălțime",
+  "Powierzchnia prostokąta": "Suprafață dreptunghiulară",
+  "Przenieś powierzchnię do kalkulatora Profito Systems": "Trimite suprafața către calculatorul Profito Systems",
+  "To wersja testowa. Zauważyłeś błąd lub masz pomysł? Użyj przycisku „Zgłoś błąd lub pomysł”.": "Aceasta este o versiune beta publică. Ai găsit o eroare sau ai o idee? Folosește butonul de feedback.",
+  "Zdjęcie zostaje na urządzeniu.": "Fotografia rămâne pe dispozitivul tău.",
+  "Analiza odbywa się lokalnie w przeglądarce. Wynik jest orientacyjny, nie geodezyjny.": "Analiza se desfășoară local în browser. Rezultatele sunt estimări, nu măsurători topografice.",
+  "Zgłoś błąd przez e-mail": "Raportează o problemă prin e-mail",
+  "Wymiary cegieł są nominalne i zależą od formatu. Sprawdź swój egzemplarz, popraw wartości poniżej i wskaż tylko wybraną powierzchnię, bez fugi. Cegła w ścianie skaluje tę ścianę; jej górna powierzchnia nad podłogą nie skaluje podłogi.": "Dimensiunile cărămizilor sunt nominale și diferă în funcție de format. Măsoară cărămida, corectează valorile și marchează doar fața vizibilă, fără rosturi. O cărămidă din perete poate calibra acel perete; fața superioară nu calibrează podeaua.",
+  "Pustaki i płytki nie mają jednego wspólnego rozmiaru. Wpisz rzeczywiste wymiary widocznej prostokątnej powierzchni z pomiaru lub specyfikacji produktu.": "Blocurile și plăcile nu au o dimensiune standard unică. Introdu dimensiunile reale ale feței dreptunghiulare vizibile, din măsurare sau specificația produsului.",
+  "Użyj dokładnych wymiarów widocznego prostokąta. Telefon wymaga wymiarów konkretnego modelu bez etui; przypadkowa książka lub pudełko nie ma standardowego rozmiaru.": "Folosește dimensiunile exacte ale dreptunghiului vizibil. Pentru telefon verifică modelul exact fără husă; cărțile și cutiile nu au dimensiuni standard.",
+  "Znany odcinek działa przy zdjęciu na wprost, w jednej płaszczyźnie. Nie koryguje perspektywy. Dla monet wpisz średnicę konkretnej monety. Do zdjęcia pod kątem wybierz prostokąt i cztery narożniki.": "Segmentul cunoscut funcționează numai într-o fotografie frontală, într-un singur plan. Nu corectează perspectiva. Pentru monede introdu diametrul exact. Pentru fotografii oblice folosește un dreptunghi cu patru colțuri.",
+  "Wybrane zdjęcie": "Fotografie selectată",
+  "Nie udało się wczytać pliku": "Fișierul nu a putut fi încărcat",
+  "Wzorzec zmieniony. Skalibruj zdjęcie ponownie.": "Reper modificat. Calibrează din nou fotografia.",
+  "Obsługiwane są zdjęcia JPG, PNG i WebP. Wybierz zwykłe zdjęcie zamiast SVG, GIF lub dokumentu.": "Sunt acceptate doar fotografii JPG, PNG și WebP. Alege o fotografie, nu SVG, GIF sau un document.",
+  "Plik jest pusty albo nie można odczytać jego rozmiaru.": "Fișierul este gol sau dimensiunea nu poate fi citită.",
+  "Zdjęcie przekracza 30 MB. Wybierz mniejszy plik.": "Fotografia depășește 30 MB. Alege un fișier mai mic.",
+  "Wczytuję zdjęcie…": "Se încarcă fotografia…",
+  "Nie udało się odczytać wymiarów zdjęcia.": "Dimensiunile fotografiei nu au putut fi citite.",
+  "Zdjęcie ma zbyt wysoką rozdzielczość do bezpiecznej pracy na telefonie. Użyj zdjęcia do 60 megapikseli albo zmniejsz je przed wczytaniem.": "Rezoluția este prea mare pentru procesare sigură pe telefon. Folosește o fotografie de până la 60 megapixeli sau micșoreaz-o înainte.",
+  "Zdjęcie gotowe. Wskaż dwa końce znanego odcinka.": "Fotografia este gata. Marchează ambele capete ale segmentului cunoscut.",
+  "Zdjęcie gotowe. Spróbuj automatu albo wskaż cztery narożniki ręcznie.": "Fotografia este gata. Încearcă detectarea automată sau marchează manual patru colțuri.",
+  "Nie udało się otworzyć zdjęcia. Spróbuj JPG, PNG lub WebP zamiast HEIC.": "Fotografia nu a putut fi deschisă. Încearcă JPG, PNG sau WebP în loc de HEIC.",
+  "Wybierz szerokość albo wysokość i wskaż dwa końce odcinka. Punkty możesz przeciągać.": "Alege lățimea sau înălțimea și marchează cele două capete. Poți deplasa punctele.",
+  "Wybierz szerokość albo wysokość, następnie kliknij dwa końce mierzonego odcinka na zdjęciu.": "Alege lățimea sau înălțimea, apoi atinge cele două capete pe fotografie.",
+  "Ten tryb zakłada zdjęcie na wprost i jednakową skalę. Nie koryguje perspektywy. Sprawdź drugi znany wymiar; jeśli się nie zgadza, użyj czterech narożników.": "Acest mod presupune o fotografie frontală și o scară uniformă. Nu corectează perspectiva. Verifică o altă dimensiune cunoscută; altfel folosește patru colțuri.",
+  "Wzorzec i mierzone punkty muszą leżeć na jednej płaszczyźnie. Karta na podłodze nie skaluje ściany. Sprawdź drugi znany wymiar przed użyciem wyniku.": "Reperul și punctele măsurate trebuie să fie în același plan. Un card pe podea nu calibrează un perete. Verifică o altă dimensiune cunoscută înainte de a folosi rezultatul.",
+  "Mały wzorzec zwiększa wpływ błędu punktów. Zrób bliższe zdjęcie albo użyj większego przedmiotu.": "Un reper mic reduce precizia poziționării punctelor. Apropie-te sau folosește un reper mai mare.",
+  "Powiększ zdjęcie, aby dokładnie dopasować punkty. Po kalibracji możesz przeciągać narożniki i końce pomiarów.": "Mărește imaginea pentru poziționare precisă. După calibrare poți deplasa colțurile și capetele măsurătorilor.",
+  "Automat proponuje wzorzec. Sprawdź zaznaczony prostokąt i przypisanie boków przed pomiarem.": "Detectarea automată propune un reper. Verifică colțurile și atribuirea laturilor înainte de măsurare.",
+  "Wzorzec skalibrowany. Możesz mierzyć odcinki na tej samej płaszczyźnie.": "Reper calibrat. Poți măsura segmente din același plan fizic.",
+  "Wczytuję przykładowe zdjęcie A4…": "Se încarcă fotografia exemplu A4…",
+  "Nie udało się wczytać wzorca. Spróbuj ponownie.": "Exemplul nu a putut fi încărcat. Încearcă din nou.",
+  "Podaj poprawne wymiary prostokątnego wzorca albo wybierz tryb ręczny odcinka.": "Introdu dimensiuni valide pentru dreptunghi sau selectează modul manual cu segment.",
+  "Uruchamiam automat…": "Se pornește detectarea…",
+  "Uruchamiam automatyczne wykrywanie. Pomiar ręczny jest dostępny od razu.": "Se pornește detectarea automată. Măsurarea manuală este disponibilă imediat.",
+  "Szukam prostokąta. Sprawdź potem, czy zaznaczony wzorzec jest właściwy.": "Se caută un dreptunghi. Verifică apoi dacă obiectul detectat este corect.",
+  "Automat nie znalazł wzorca. Wskaż jego cztery narożniki ręcznie.": "Nu s-a găsit automat niciun reper. Marchează manual cele patru colțuri.",
+  "Nie udało się uruchomić automatu. Wskaż wzorzec ręcznie — ten tryb nie wymaga OpenCV.": "Detectarea automată nu a pornit. Marchează reperul manual; acest mod nu necesită OpenCV.",
+  "Najpierw wpisz poprawne wymiary wybranego wzorca.": "Introdu mai întâi dimensiuni valide ale reperului.",
+  "Wskaż dwa końce znanego odcinka.": "Marchează ambele capete ale segmentului cunoscut.",
+  "Wskaż cztery narożniki widocznej powierzchni. Kolejność nie ma znaczenia.": "Marchează patru colțuri ale dreptunghiului vizibil în orice ordine.",
+  "Wskaż 2 końce znanego odcinka": "Marchează 2 capete",
+  "Odcinek zapisany. Możesz przeciągać punkty lub zmierzyć drugi bok.": "Segment înregistrat. Deplasează punctele sau măsoară a doua latură.",
+  "Odcinek zmierzony. Pole powierzchni wymaga szerokości i wysokości prostokąta.": "Segment măsurat. Suprafața dreptunghiulară necesită atât lățime, cât și înălțime.",
+  "szerokość": "lățime",
+  "wysokość": "înălțime",
+  "szerokości": "lățime",
+  "wysokości": "înălțime",
+  "Pozostało": "Rămase",
+  "wybrana powierzchnia cegły": "fața selectată a cărămizii",
+  "pustak lub płytka": "bloc sau placă",
+  "własny prostokąt": "dreptunghi propriu",
+  "znany odcinek": "segment de lungime cunoscută",
+  "karta ID-1": "card ID-1",
+  "Wskaż cztery różne narożniki prostokąta.": "Marchează patru colțuri distincte ale dreptunghiului.",
+  "Narożniki muszą tworzyć wypukły prostokąt. Powiększ zdjęcie i popraw punkty.": "Colțurile trebuie să formeze un dreptunghi convex. Mărește imaginea și corectează punctele.",
+  "Wzorzec jest zbyt mały. Zrób bliższe zdjęcie.": "Reperul este prea mic. Apropie-te.",
+  "Podaj dwa dodatnie wymiary wzorca.": "Introdu două dimensiuni pozitive ale reperului.",
+  "Nie można skalibrować tych narożników. Wskaż je ponownie.": "Aceste colțuri nu pot fi calibrate. Marchează-le din nou.",
+  "Perspektywa wzorca jest zbyt silna. Zrób zdjęcie bardziej na wprost.": "Distorsiunea perspectivei este prea mare. Fă o fotografie mai frontală.",
+  "Punkt jest poza zakresem perspektywy. Wybierz bliższy wzorzec.": "Punctul este în afara domeniului fiabil de perspectivă. Folosește un reper mai apropiat.",
+  "Punkt leży przy granicy perspektywy. Zrób zdjęcie bardziej na wprost.": "Punctul este aproape de limita perspectivei. Fă o fotografie mai frontală.",
+  "Odcinek skali jest zbyt krótki lub ma nieprawidłowy wymiar.": "Segmentul de referință este prea scurt sau dimensiunea este nevalidă.",
+  "Wskaż dwa różne końce odcinka.": "Marchează două capete distincte ale segmentului.",
+  "Nie udało się zapisać zdjęcia.": "Fotografia adnotată nu a putut fi salvată.",
+  "Popraw punkty lub wskaż ostatni narożnik ponownie.": "Corectează punctele sau marchează din nou ultimul colț.",
+  "Profito — pomiar orientacyjny ze zdjęcia": "Profito — măsurare orientativă din fotografie",
+  "Jedna płaszczyzna; wynik sprawdź miarką.": "Un singur plan; verifică rezultatul cu ruleta.",
+  "Szerokość: ": "Lățime: ",
+  "Wysokość: ": "Înălțime: ",
+  "Pole: ": "Suprafață: ",
+  "Wzorzec: ": "Reper: ",
+  "Brak": "Niciunul"
+};
+  const supported = ['en','pl','de','fr','es','ro'];
   const chooseLanguage = (tag) => { const code = String(tag || '').toLowerCase().split('-')[0]; return supported.includes(code) ? code : null; };
-  const phrase = (enText, deText, frText, esText) => ({en:enText,de:deText,fr:frText,es:esText})[language] || enText;
+  const phrase = (enText, deText, frText, esText, roText) => ({en:enText,de:deText,fr:frText,es:esText,ro:roText})[language] || enText;
   const regexes = [
-    [/^Tryb ręczny: pozostało (\d+) punktów\. Powiększ zdjęcie dla dokładności\.$/, (_, n) => phrase('Manual mode: ' + n + ' points remaining. Zoom in for accuracy.', 'Manuell: noch ' + n + ' Punkte. Für Genauigkeit vergrößern.', 'Mode manuel : ' + n + ' points restants. Zoomez pour plus de précision.', 'Modo manual: quedan ' + n + ' puntos. Acerca para mayor precisión.')],
-    [/^Pozostało (\d+) punktów wzorca\.$/, (_, n) => phrase(n + ' reference points remaining.', 'Noch ' + n + ' Referenzpunkte.', n + ' points de référence restants.', 'Quedan ' + n + ' puntos de referencia.')],
-    [/^Wyprostowany wzorzec: (.+)$/, (_, item) => phrase('Rectified reference: ', 'Entzerrte Referenz: ', 'Référence rectifiée : ', 'Referencia rectificada: ') + translate(item)],
-    [/^Skala odcinka: (.+) mm\. Bez korekcji perspektywy\.$/, (_, size) => phrase('Line scale: ' + size + ' mm. No perspective correction.', 'Streckenmaßstab: ' + size + ' mm. Keine Perspektivkorrektur.', 'Échelle du segment : ' + size + ' mm. Sans correction de perspective.', 'Escala del segmento: ' + size + ' mm. Sin corrección de perspectiva.')],
-    [/^Kalibracja: (.+)\. Bok 1–2: (.+) mm; bok 2–3: (.+) mm\. Sprawdź przypisanie boków na zdjęciu\.$/, (_, item, sideA, sideB) => phrase('Calibration: ', 'Kalibrierung: ', 'Étalonnage : ', 'Calibración: ') + translate(item) + phrase('. Side 1–2: ', '. Seite 1–2: ', '. Côté 1–2 : ', '. Lado 1–2: ') + sideA + phrase(' mm; side 2–3: ', ' mm; Seite 2–3: ', ' mm ; côté 2–3 : ', ' mm; lado 2–3: ') + sideB + phrase(' mm. Check side assignments on the photo.', ' mm. Prüfen Sie die Seitenzuordnung auf dem Foto.', ' mm. Vérifiez l’attribution des côtés sur la photo.', ' mm. Comprueba la asignación de los lados en la foto.')],
-    [/^Kliknij pierwszy i drugi koniec (szerokości|wysokości)\.$/, (_, item) => phrase('Tap the first and second endpoints of the ', 'Ersten und zweiten Endpunkt markieren: ', 'Touchez les deux extrémités : ', 'Toca los dos extremos: ') + translate(item) + '.'],
-    [/^Pomiar (szerokości|wysokości): wskaż dwa punkty na zdjęciu\.$/, (_, item) => phrase('Measure ', 'Messung ', 'Mesure ', 'Medición ') + translate(item) + phrase(': mark two points on the photo.', ': zwei Punkte im Foto markieren.', ' : marquez deux points sur la photo.', ': marca dos puntos en la foto.')],
+    [/^Tryb ręczny: pozostało (\d+) punktów\. Powiększ zdjęcie dla dokładności\.$/, (_, n) => phrase('Manual mode: ' + n + ' points remaining. Zoom in for accuracy.', 'Manuell: noch ' + n + ' Punkte. Für Genauigkeit vergrößern.', 'Mode manuel : ' + n + ' points restants. Zoomez pour plus de précision.', 'Modo manual: quedan ' + n + ' puntos. Acerca para mayor precisión.', 'Mod manual: mai sunt ' + n + ' puncte. Mărește imaginea pentru precizie.')],
+    [/^Pozostało (\d+) punktów wzorca\.$/, (_, n) => phrase(n + ' reference points remaining.', 'Noch ' + n + ' Referenzpunkte.', n + ' points de référence restants.', 'Quedan ' + n + ' puntos de referencia.', 'Mai sunt ' + n + ' puncte de referință.')],
+    [/^Wyprostowany wzorzec: (.+)$/, (_, item) => phrase('Rectified reference: ', 'Entzerrte Referenz: ', 'Référence rectifiée : ', 'Referencia rectificada: ', 'Reper rectificat: ') + translate(item)],
+    [/^Skala odcinka: (.+) mm\. Bez korekcji perspektywy\.$/, (_, size) => phrase('Line scale: ' + size + ' mm. No perspective correction.', 'Streckenmaßstab: ' + size + ' mm. Keine Perspektivkorrektur.', 'Échelle du segment : ' + size + ' mm. Sans correction de perspective.', 'Escala del segmento: ' + size + ' mm. Sin corrección de perspectiva.', 'Scara segmentului: ' + size + ' mm. Fără corecția perspectivei.')],
+    [/^Kalibracja: (.+)\. Bok 1–2: (.+) mm; bok 2–3: (.+) mm\. Sprawdź przypisanie boków na zdjęciu\.$/, (_, item, sideA, sideB) => phrase('Calibration: ', 'Kalibrierung: ', 'Étalonnage : ', 'Calibración: ', 'Calibrare: ') + translate(item) + phrase('. Side 1–2: ', '. Seite 1–2: ', '. Côté 1–2 : ', '. Lado 1–2: ', '. Latura 1–2: ') + sideA + phrase(' mm; side 2–3: ', ' mm; Seite 2–3: ', ' mm ; côté 2–3 : ', ' mm; lado 2–3: ', ' mm; latura 2–3: ') + sideB + phrase(' mm. Check side assignments on the photo.', ' mm. Prüfen Sie die Seitenzuordnung auf dem Foto.', ' mm. Vérifiez l’attribution des côtés sur la photo.', ' mm. Comprueba la asignación de los lados en la foto.', ' mm. Verifică atribuirea laturilor în fotografie.')],
+    [/^Kliknij pierwszy i drugi koniec (szerokości|wysokości)\.$/, (_, item) => phrase('Tap the first and second endpoints of the ', 'Ersten und zweiten Endpunkt markieren: ', 'Touchez les deux extrémités : ', 'Toca los dos extremos: ', 'Atinge cele două capete: ') + translate(item) + '.'],
+    [/^Pomiar (szerokości|wysokości): wskaż dwa punkty na zdjęciu\.$/, (_, item) => phrase('Measure ', 'Messung ', 'Mesure ', 'Medición ', 'Măsoară ') + translate(item) + phrase(': mark two points on the photo.', ': zwei Punkte im Foto markieren.', ' : marquez deux points sur la photo.', ': marca dos puntos en la foto.', ': marchează două puncte în fotografie.')],
     [/^(.+) Popraw punkty lub wskaż ostatni narożnik ponownie\.$/, (_, item) => translate(item) + ' ' + translate('Popraw punkty lub wskaż ostatni narożnik ponownie.')],
-    [/^Nie znaleziono (.+)\.$/, (_, item) => phrase('Could not find ', 'Nicht gefunden: ', 'Impossible de trouver : ', 'No se encontró: ') + translate(item) + '.']
+    [/^Nie znaleziono (.+)\.$/, (_, item) => phrase('Could not find ', 'Nicht gefunden: ', 'Impossible de trouver : ', 'No se encontró: ', 'Nu s-a găsit: ') + translate(item) + '.']
   ];
 
   function translate(raw) {
@@ -664,7 +810,7 @@
     while (walk.nextNode()) translateTextNode(walk.currentNode);
     document.querySelectorAll('[aria-label],[placeholder],[title],[alt]').forEach(translateAttributes);
     const metadata = document.querySelector('meta[name="description"]');
-    if (metadata) metadata.content = language === 'pl' ? 'Miarka Profito skaluje zdjęcie na podstawie A4, karty ID-1 lub własnego prostokąta o znanym wymiarze i pomaga oszacować wymiary powierzchni lokalnie w przeglądarce.' : phrase('Estimate dimensions from a photo using A4 paper, a card, a brick or a known-size object. Runs locally in your browser.','Maße anhand eines Fotos mit A4-Papier, einer Karte, einem Ziegel oder einem Objekt bekannter Größe schätzen. Lokal im Browser.','Estimez les dimensions sur une photo avec une feuille A4, une carte, une brique ou un objet de taille connue. Fonctionne localement dans le navigateur.','Estima dimensiones en una foto con papel A4, una tarjeta, un ladrillo o un objeto de tamaño conocido. Funciona localmente en el navegador.');
+    if (metadata) metadata.content = language === 'pl' ? 'Miarka Profito skaluje zdjęcie na podstawie A4, karty ID-1 lub własnego prostokąta o znanym wymiarze i pomaga oszacować wymiary powierzchni lokalnie w przeglądarce.' : phrase('Estimate dimensions from a photo using A4 paper, a card, a brick or a known-size object. Runs locally in your browser.','Maße anhand eines Fotos mit A4-Papier, einer Karte, einem Ziegel oder einem Objekt bekannter Größe schätzen. Lokal im Browser.','Estimez les dimensions sur une photo avec une feuille A4, une carte, une brique ou un objet de taille connue. Fonctionne localement dans le navigateur.','Estima dimensiones en una foto con papel A4, una tarjeta, un ladrillo o un objeto de tamaño conocido. Funciona localmente en el navegador.','Estimează dimensiuni din fotografie cu o coală A4, un card, o cărămidă sau un obiect de dimensiuni cunoscute. Funcționează local în browser.');
   }
 
   function setLanguage(value) {
@@ -672,7 +818,7 @@
     document.documentElement.lang = language;
     document.title = translate('Miarka — Profito Systems');
     selector.value = language;
-    selector.setAttribute('aria-label', language === 'pl' ? 'Wybierz język Miarki' : phrase('Select Photo Measure language','Sprache der Fotomessung auswählen','Choisir la langue de la mesure photo','Elegir el idioma de la medición por foto'));
+    selector.setAttribute('aria-label', language === 'pl' ? 'Wybierz język Miarki' : phrase('Select Photo Measure language','Sprache der Fotomessung auswählen','Choisir la langue de la mesure photo','Elegir el idioma de la medición por foto','Alege limba pentru Miarka'));
     const country = new URLSearchParams(window.location.search).get('country');
     const query = '?lang=' + encodeURIComponent(language) + (country ? '&country=' + encodeURIComponent(country) : '');
     document.querySelectorAll('a.brand, a.back-link').forEach(link => { link.href = '../' + query; });
@@ -694,14 +840,21 @@
   polish.value = 'pl';
   polish.textContent = 'Polski';
   selector.append(english, polish);
-  for (const [value, label] of [['de','Deutsch'],['fr','Français'],['es','Español']]) {
+  for (const [value, label] of [['de','Deutsch'],['fr','Français'],['es','Español'],['ro','Română']]) {
     const option = document.createElement('option'); option.value = value; option.textContent = label; selector.appendChild(option);
   }
   switcher.append(label, selector);
   const header = document.querySelector('.topbar');
   if (header) header.appendChild(switcher);
 
-  selector.addEventListener('change', () => setLanguage(selector.value));
+  selector.addEventListener('change', () => {
+    setLanguage(selector.value);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state, '', url);
+    } catch (error) { /* No network or persistent storage required. */ }
+  });
   let pending = false;
   const observer = new MutationObserver(() => {
     if (pending) return;

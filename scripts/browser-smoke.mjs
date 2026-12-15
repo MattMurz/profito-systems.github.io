@@ -44,12 +44,33 @@ try {
     polishPage.on('pageerror', (error) => failures.push(error.message));
     await polishPage.goto(origin + '/__site/index.html');
     assert.equal(await polishPage.locator('html').getAttribute('lang'), 'pl');
-    assert.equal(await polishPage.locator('[data-i18n="nav_planner"]').textContent(), 'Zaplanuj projekt');
+    assert.equal(await polishPage.locator('[data-i18n="nav_planner"]').textContent(), 'Miarka i wycena');
+    assert.equal(await polishPage.locator('header nav a').count(), 3);
+    assert.equal(await polishPage.locator('.hero-actions a[data-i18n="nav_miarka"]').textContent(), 'Miarka');
+    assert.equal(await polishPage.locator('.hero-actions a[data-i18n="nav_miarka"]').getAttribute('href'), './miarka/?lang=pl&country=GB');
     assert.equal(await polishPage.locator('[data-lang="pl"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await polishPage.locator('[data-lang="fr"]').count(), 1);
     assert.equal(await polishPage.locator('#supplierCountry').inputValue(), 'GB', 'timezone should keep a Polish-language visitor in the UK market');
     assert.equal(await polishPage.locator('#tradeCountry').inputValue(), 'GB');
 
+    assert.equal(await polishPage.locator('#welcome .choice-card').count(), 4);
+    const localEntry = await polishPage.locator('#localChoice').getAttribute('href');
+    assert.equal(new URL(localEntry, origin + '/__site/').searchParams.get('category'), 'shops');
+    assert.equal(new URL(await polishPage.locator('#foodChoice').getAttribute('href'), origin + '/__site/').searchParams.get('category'), 'produce');
+    assert.equal(new URL(await polishPage.locator('#communityChoice').getAttribute('href'), origin + '/__site/').searchParams.get('category'), 'community');
+    await polishPage.locator('#localChoice').click();
+    await polishPage.locator('#localCategory').waitFor({ state: 'visible' });
+    assert.equal(await polishPage.locator('#localCategory').inputValue(), 'shops');
+    assert.equal(await polishPage.locator('#localLanguage').inputValue(), 'pl');
+    assert.equal(await polishPage.locator('#localCountry').inputValue(), 'GB');
+    await polishPage.goBack();
+    await polishPage.locator('#welcome').waitFor({ state: 'visible' });
+    assert.equal(await polishPage.locator('main > .app-module:visible').count(), 0, 'home must show choices rather than every tool');
+    await polishPage.locator('#welcome a[href="#suppliers"]').click();
+    await polishPage.locator('#suppliers').waitFor({ state: 'visible' });
+    assert.equal(await polishPage.locator('#suppliers').isVisible(), true);
+    assert.equal(await polishPage.locator('#planner').isVisible(), false);
+    assert.equal(await polishPage.locator('#allChoices').isVisible(), true);
     await polishPage.locator('#supplierCountry').selectOption('PL');
     assert.equal(await polishPage.locator('#tradeCountry').inputValue(), 'PL', 'country selectors must stay synchronized');
     assert.equal(await polishPage.evaluate(() => localStorage.getItem('profitoCountry')), 'PL');
@@ -70,7 +91,7 @@ try {
     assert.equal(await polishPage.locator('#localLanguage').inputValue(), 'de');
     assert.equal(await polishPage.locator('#localCountry').inputValue(), 'PL');
     assert.equal(await polishPage.locator('h1').textContent(), 'Finden Sie, was Sie in Ihrer Nähe brauchen.');
-    for (const language of ['fr','es','pl','en','de']) {
+    for (const language of ['fr','es','ro','pl','en','de']) {
       await polishPage.locator('#localLanguage').selectOption(language);
       assert.equal(await polishPage.locator('html').getAttribute('lang'), language);
     }
@@ -96,8 +117,53 @@ try {
     await polishPage.evaluate(() => localStorage.setItem('profitoMeasuredAreaM2','987.65'));
     await polishPage.reload();
     assert.notEqual(await polishPage.locator('#plannerArea').inputValue(), '987.65', 'an old measurement must not prefill a fresh quote');
-    console.log('Five-language and country handoff across project-prefix Home, Local and Miarka passed');
+    console.log('Six-language and country handoff across project-prefix Home, Local and Miarka passed');
     await polishPage.close();
+
+    const romanianPage = await browser.newPage({ locale: 'ro-RO', timezoneId: 'Europe/London', viewport: { width: 320, height: 700 } });
+    romanianPage.on('pageerror', error => failures.push(error.message));
+    await romanianPage.goto(origin + '/__site/');
+    assert.equal(await romanianPage.locator('html').getAttribute('lang'), 'ro');
+    assert.equal(await romanianPage.locator('#supplierCountry').inputValue(), 'GB');
+    assert.equal(await romanianPage.locator('#welcome h1').textContent(), 'Ce cauți?');
+    assert.equal(await romanianPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false);
+    await romanianPage.locator('#foodChoice').click();
+    assert.equal(await romanianPage.locator('#localLanguage').inputValue(), 'ro');
+    assert.equal(await romanianPage.locator('#localCategory').inputValue(), 'produce');
+    assert.equal(await romanianPage.locator('#localCountry').inputValue(), 'GB');
+    await romanianPage.locator('#localLanguage').selectOption('pl');
+    await romanianPage.reload();
+    assert.equal(await romanianPage.locator('#localLanguage').inputValue(), 'pl');
+    assert.equal(await romanianPage.locator('#localCategory').inputValue(), 'produce');
+    await romanianPage.locator('#localLanguage').selectOption('ro');
+    await romanianPage.locator('a[data-t="navMeasure"]').click();
+    await romanianPage.locator('#miarkaLanguage').waitFor();
+    assert.equal(await romanianPage.locator('#miarkaLanguage').inputValue(), 'ro');
+    assert.equal(await romanianPage.locator('#upload-title').textContent(), 'Adaugă o fotografie');
+    assert.ok((await romanianPage.evaluate(() => window.miarkaTranslate('Tryb ręczny: pozostało 3 punktów. Powiększ zdjęcie dla dokładności.'))).includes('3 puncte'));
+    await romanianPage.locator('#miarkaLanguage').selectOption('fr');
+    await romanianPage.reload();
+    await romanianPage.locator('#miarkaLanguage').waitFor();
+    assert.equal(await romanianPage.locator('#miarkaLanguage').inputValue(), 'fr');
+    await romanianPage.locator('#miarkaLanguage').selectOption('ro');
+    await romanianPage.locator('#profitoFeedbackOpen').click();
+    assert.equal(await romanianPage.locator('#profitoFeedbackTitle').textContent(), 'Contribuie la dezvoltarea Profito Systems');
+    await romanianPage.close();
+    const romaniaPage = await browser.newPage({ locale: 'en-GB', timezoneId: 'Europe/Bucharest' });
+    await romaniaPage.goto(origin + '/__site/');
+    assert.equal(await romaniaPage.locator('html').getAttribute('lang'), 'en');
+    assert.equal(await romaniaPage.locator('#supplierCountry').inputValue(), 'RO');
+    await romaniaPage.locator('#localHubNav').click();
+    assert.equal(await romaniaPage.locator('#localCountry').inputValue(), 'RO');
+    await romaniaPage.locator('#localCountry').selectOption('GB');
+    await romaniaPage.reload();
+    assert.equal(await romaniaPage.locator('#localCountry').inputValue(), 'GB');
+    await romaniaPage.locator('#localCountry').selectOption('RO');
+    await romaniaPage.locator('#localArea').fill('București');
+    await romaniaPage.locator('#localSearchForm button[type="submit"]').click();
+    assert.ok(decodeURIComponent(await romaniaPage.locator('#localMapsLink').getAttribute('href')).includes('Romania'));
+    await romaniaPage.close();
+    console.log('Romanian device language, UK country, local food, Miarka and feedback PASS');
 
     const frenchPage = await browser.newPage({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: { width: 390, height: 844 } });
     frenchPage.on('pageerror', (error) => failures.push(error.message));
@@ -121,6 +187,27 @@ try {
     quotePage.on('pageerror', (error) => failures.push(error.message));
     await quotePage.goto(origin + '/__site/index.html');
     assert.equal(await quotePage.locator('#emailQuote').isVisible(), false, 'email action must start hidden');
+    for (const field of ['quoteArea', 'quoteWork', 'quotePriority']) {
+      assert.equal(await quotePage.locator('#' + field).inputValue(), '', field + ' must not inherit example data on direct entry');
+    }
+    assert.match(await quotePage.locator('#plannerEstimateTitle').textContent(), /8 m²/,
+      'the example estimate must still be visible');
+    await quotePage.goto(origin + '/__site/index.html?area=invalid#quote');
+    assert.equal(await quotePage.locator('#quoteWork').inputValue(), '', 'invalid measurement must not prefill a quote');
+    assert.equal(await quotePage.locator('#quote').isVisible(), true, 'direct quote deep link');
+    assert.equal(await quotePage.locator('#planner').isVisible(), false);
+    await quotePage.locator('header nav a[href="#planner"]').click();
+    await quotePage.locator('#planner').waitFor({ state: 'visible' });
+    assert.equal(await quotePage.locator('#planner').isVisible(), true);
+    await quotePage.locator('#plannerArea').fill('4');
+    await quotePage.locator('#tilePlannerForm button[type="submit"]').click();
+    assert.match(await quotePage.locator('#quoteWork').inputValue(), /4 m²/,
+      'an explicitly requested estimate still fills the quote');
+    await quotePage.goto(origin + '/__site/index.html#quote');
+    await quotePage.locator('#allChoices').click();
+    await quotePage.locator('#welcome').waitFor({ state: 'visible' });
+    assert.equal(await quotePage.locator('#welcome').isVisible(), true);
+    await quotePage.locator('#welcome a[href="#quote"]').click();
     await quotePage.locator('#quoteName').fill('Ada Example');
     await quotePage.locator('#quotePhone').fill('+44 20 0000 0000');
     await quotePage.locator('#quoteArea').fill('TW3');
@@ -168,6 +255,19 @@ try {
     page.on('pageerror', (error) => failures.push(error.message));
     let detectorRequests = 0;
     await page.route('https://docs.opencv.org/**', (route) => { detectorRequests++; return route.abort(); });
+    if (production) {
+      await page.goto(origin + '/__site/index.html');
+      assert.equal(await page.locator('#welcome .choice-card:visible').count(), 4);
+      assert.equal(await page.locator('main > .app-module:visible').count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'homepage horizontal overflow');
+      await page.locator('#welcome a[href="#find-trade"]').click();
+      await page.locator('#find-trade').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#find-trade').isVisible(), true);
+      assert.equal(await page.locator('#suppliers').isVisible(), false);
+      await page.goBack();
+      await page.locator('#welcome').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#welcome').isVisible(), true, 'browser back returns to choices');
+    }
     await page.goto(miarkaUrl);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'horizontal overflow');
     await page.getByText('Własny prostokąt', { exact: true }).click();

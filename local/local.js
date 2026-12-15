@@ -3,7 +3,7 @@
   'use strict';
   const words = {
     en: {
-      navHome:'Home',navMeasure:'Photo Measure',navExplore:'Explore local',language:'Language',browserTranslateTip:'Need another language? Use your browser’s Translate page feature.',
+      navHome:'Home',navMeasure:'Miarka',navExplore:'Explore local',language:'Language',browserTranslateTip:'Need another language? Use your browser’s Translate page feature.',
       eyebrow:'Community discovery · public beta',headline:'Find what matters near you.',
       lead:'Local tradespeople, makers, independent shops, farm shops and neighbourhood initiatives. Search real places using an established map — and help shape what Profito builds next.',
       badgeFree:'Free to explore',badgeOpen:'No account needed',badgePrivate:'No hidden tracking',
@@ -62,7 +62,7 @@
     },
     de: {
       "navHome": "Startseite",
-      "navMeasure": "Fotomessung",
+      "navMeasure": "Miarka",
       "navExplore": "Lokal entdecken",
       "language": "Sprache",
       "browserTranslateTip": "Eine andere Sprache? Verwenden Sie die Übersetzungsfunktion Ihres Browsers.",
@@ -113,7 +113,7 @@
     },
     fr: {
       "navHome": "Accueil",
-      "navMeasure": "Mesure photo",
+      "navMeasure": "Miarka",
       "navExplore": "Découvrir à proximité",
       "language": "Langue",
       "browserTranslateTip": "Besoin d’une autre langue ? Utilisez la fonction de traduction de votre navigateur.",
@@ -164,7 +164,7 @@
     },
     es: {
       "navHome": "Inicio",
-      "navMeasure": "Medición por foto",
+      "navMeasure": "Miarka",
       "navExplore": "Explorar cerca de ti",
       "language": "Idioma",
       "browserTranslateTip": "¿Necesitas otro idioma? Usa la función de traducción de tu navegador.",
@@ -213,7 +213,58 @@
       "safety": "Comprueba los negocios por tu cuenta antes de comprar o contratar. La venta de alimentos puede exigir registros e información sobre alérgenos; Profito no acepta pedidos ni publica vendedores no verificados.",
       "footerText": "Gente local, herramientas útiles, ideas prácticas."
     }
-  };
+,
+    ro: {
+      "navHome": "Acasă",
+      "navMeasure": "Miarka",
+      "navExplore": "Explorează zona",
+      "language": "Limbă",
+      "browserTranslateTip": "Ai nevoie de altă limbă? Folosește traducerea paginii din browser.",
+      "eyebrow": "Descoperire comunitară · versiune beta publică",
+      "headline": "Găsește ce contează în apropiere.",
+      "lead": "Meseriași, artizani, magazine independente, magazine agricole și inițiative de cartier. Caută locuri reale pe o hartă consacrată și contribuie la dezvoltarea Profito.",
+      "badgeFree": "Explorare gratuită",
+      "badgeOpen": "Fără cont",
+      "badgePrivate": "Fără urmărire ascunsă",
+      "searchLabel": "Caută locuri existente",
+      "searchTitle": "Ce cauți?",
+      "searchIntro": "Alege categoria și zona. Căutarea se deschide în Google Maps. Profito nu pretinde că deține sau clasifică rezultatele.",
+      "categoryLabel": "Categorie",
+      "areaLabel": "Oraș sau cartier",
+      "keywordLabel": "Ceva anume? (opțional)",
+      "keywordPlaceholder": "de ex. roșii, tâmplar, brutărie",
+      "catTrades": "Constructori și meseriași",
+      "catFarm": "Magazine agricole și producători",
+      "catProduce": "Produse locale proaspete",
+      "catShops": "Magazine independente și artizani",
+      "catRepair": "Reparații și reutilizare",
+      "catCommunity": "Organizații comunitare",
+      "catMarkets": "Piețe locale",
+      "searchButton": "Pregătește căutarea în Google Maps",
+      "mapsButton": "Deschide rezultatele în Google Maps",
+      "searchHint": "Introdu zona; căutarea rămâne în browser până deschizi Google Maps.",
+      "searchReady": "Căutarea este gata. Deschide linkul către Google Maps.",
+      "searchInvalid": "Introdu un oraș sau cartier (cel puțin două caractere).",
+      "searchPrivacy": "Zona și cuvintele-cheie nu sunt salvate sau trimise la Profito. Google primește interogarea numai când deschizi linkul, conform termenilor și politicii sale de confidențialitate. Rezultatele provin de la Google și nu sunt verificate de Profito.",
+      "participateLabel": "Construiește o rețea locală utilă",
+      "joinTitle": "Vrei ca afacerea ta să fie luată în considerare pentru un viitor catalog?",
+      "joinIntro": "Ești meseriaș, fermier, producător, comerciant independent sau organizator comunitar? Spune-ne ce ar trebui să poată găsi oamenii. Colectăm idei, nu operăm încă un catalog activ de membri.",
+      "businessLabel": "Numele public al afacerii sau grupului",
+      "businessTypeLabel": "Ce oferi?",
+      "publicAreaLabel": "Zona publică de activitate (nu adresa de domiciliu)",
+      "businessPlaceholder": "Afacere sau grup",
+      "publicAreaPlaceholder": "Brentford / vestul Londrei",
+      "permission": "Dețin această afacere sau am permisiunea de a propune datele sale publice.",
+      "suggestButton": "Pregătește o sugestie prin e-mail",
+      "suggestReady": "S-a solicitat deschiderea unei ciorne. Verifică și trimite mesajul în aplicația ta de e-mail; Profito nu a transmis nimic.",
+      "suggestInvalid": "Completează numele, zona publică și confirmarea permisiunii.",
+      "suggestPrivacy": "Nimic nu este trimis sau stocat automat. Aplicația ta de e-mail deschide o ciornă pe care trebuie să o trimiți singur. Nu include adrese private, parole sau date financiare. Sugestia nu creează un cont și nu garantează o listare. Folosim e-mailul trimis pentru a analiza și răspunde sugestiei; poți cere ștergerea sau corectarea la profito.systems@gmail.com.",
+      "emailDirect": "Sau scrie direct la Profito",
+      "aboutTitle": "O rețea locală construită împreună cu locuitorii",
+      "aboutText": "Aceasta este o versiune gratuită de căutare, nu o piață pentru cumpărături, rezervări sau plăți. Luăm în considerare profiluri de afaceri, propuneri verificate și listări moderate. Spune-ne ce funcționează și ce lipsește prin butonul de feedback.",
+      "safety": "Verifică independent firmele înainte de a cumpăra sau angaja. Vânzarea alimentelor poate necesita înregistrări și informații despre alergeni; Profito nu preia comenzi și nu listează vânzători neverificați.",
+      "footerText": "Oameni locali, instrumente utile, idei practice."
+    }  };
   const queries = {
     trades:'builders tradespeople',farm:'farm shop local growers',produce:'local fresh produce',
     shops:'independent shops artisans',repair:'repair services reuse',
@@ -224,16 +275,18 @@
   let lang = (navigator.languages || [navigator.language]).map(supportedLanguage).find(Boolean) || 'en';
   const parameters = new URLSearchParams(location.search);
   const requested = parameters.get('lang');
-  const countries = {GB:'United Kingdom',PL:'Poland',DE:'Germany',FR:'France',ES:'Spain'};
-  const areas = {GB:'Brentford',PL:'Warszawa',DE:'Berlin',FR:'Paris',ES:'Madrid'};
-  const countryLabels = {en:'Country',pl:'Kraj',de:'Land',fr:'Pays',es:'País'};
-  const zones = { 'Europe/London':'GB','Europe/Warsaw':'PL','Europe/Berlin':'DE','Europe/Busingen':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES' };
+  const countries = {GB:'United Kingdom',PL:'Poland',DE:'Germany',FR:'France',ES:'Spain',RO:'Romania'};
+  const areas = {GB:'Brentford',PL:'Warszawa',DE:'Berlin',FR:'Paris',ES:'Madrid',RO:'București'};
+  const countryLabels = {en:'Country',pl:'Kraj',de:'Land',fr:'Pays',es:'País',ro:'Țară'};
+  const zones = { 'Europe/London':'GB','Europe/Warsaw':'PL','Europe/Berlin':'DE','Europe/Busingen':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Bucharest':'RO' };
   const requestedCountry = parameters.get('country');
   const browserCountry = String(navigator.language || '').split('-').pop().toUpperCase();
   let zoneCountry;
   try { zoneCountry = zones[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (error) { /* locale fallback */ }
   let country = Object.hasOwn(countries, requestedCountry) ? requestedCountry : zoneCountry || (Object.hasOwn(countries, browserCountry) ? browserCountry : 'GB');
   $('localArea').value = areas[country];
+  const requestedCategory = parameters.get('category');
+  if (Object.hasOwn(queries, requestedCategory)) $('localCategory').value = requestedCategory;
   if (supportedLanguage(requested)) lang = supportedLanguage(requested);
   const searchStatus = $('localSearchStatus');
   const suggestStatus = $('localSuggestStatus');
@@ -251,7 +304,7 @@
     let displayNames;
     try { displayNames = new Intl.DisplayNames([lang], {type:'region'}); } catch (error) { /* English names remain available */ }
     for (const option of $('localCountry').options) option.textContent = displayNames ? displayNames.of(option.value) : countries[option.value];
-    const suggestions = {GB:['Brentford','Ealing','Hounslow','Isleworth','Chiswick','Hanwell','Perivale','Hayes'],PL:['Warszawa','Kraków','Wrocław','Poznań'],DE:['Berlin','Hamburg','München','Köln'],FR:['Paris','Lyon','Marseille','Lille'],ES:['Madrid','Barcelona','Valencia','Sevilla']};
+    const suggestions = {GB:['Brentford','Ealing','Hounslow','Isleworth','Chiswick','Hanwell','Perivale','Hayes'],PL:['Warszawa','Kraków','Wrocław','Poznań'],DE:['Berlin','Hamburg','München','Köln'],FR:['Paris','Lyon','Marseille','Lille'],ES:['Madrid','Barcelona','Valencia','Sevilla'],RO:['București','Cluj-Napoca','Iași','Timișoara']};
     $('localAreas').replaceChildren(...suggestions[country].map(value => { const option = document.createElement('option'); option.value = value; return option; }));
     for (const element of document.querySelectorAll('[data-t]')) {
       const text = words[lang][element.dataset.t];
@@ -270,14 +323,23 @@
       else if (/^\.\.\/(?:\?|$)/.test(link.getAttribute('href'))) link.href = '../' + query;
     }
   }
+  function updatePreferenceUrl(key, value) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set(key, value);
+      history.replaceState(history.state, '', url);
+    } catch (error) { /* No network or persistent storage required. */ }
+  }
   $('localLanguage').addEventListener('change', (event) => {
     lang = supportedLanguage(event.target.value) || 'en';
+    updatePreferenceUrl('lang', lang);
     translate();
   });
   $('localCountry').addEventListener('change', (event) => {
     if (!Object.hasOwn(countries, event.target.value)) return;
     const oldArea = areas[country];
     country = event.target.value;
+    updatePreferenceUrl('country', country);
     if (!$('localArea').value.trim() || $('localArea').value === oldArea) $('localArea').value = areas[country];
     mapLink.hidden = true; mapLink.removeAttribute('href');
     translate();
