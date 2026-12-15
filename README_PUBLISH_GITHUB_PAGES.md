@@ -1,29 +1,48 @@
-﻿# WEBSITE V2 ÔÇö MattMurz Works
+# PROFITO SYSTEMS — public website and address register
 
-Status: local draft ready.
+Status: BRAND CONFIRMED; post-rename Pages deployment and independent public HTTP verification passed.
+Updated: 2026-12-15 (unified release candidate; check the exact-commit CI and Pages deployment for publication status). This file supersedes the historical "MattMurz Works" local-draft publishing note; that old content remains recoverable from Git history.
 
-Purpose:
-A proper future website, not just a Gumtree advert.
+## Brand and identities
 
-Brand:
-MattMurz Works
-Renovation ÔÇó Finishing ÔÇó Handyman
+- Public business and website name: **PROFITO SYSTEMS**.
+- Business contact: **profito.systems@gmail.com**.
+- Owner-confirmed target free website URL: **https://profito-systems.github.io/**. The desired address remains unchanged. The former organizational publishing arrangement no longer serves as a verified route; recovering the short host requires a separately verified ownership and migration plan. The longer project URL is a temporary technical address, not a new brand or target.
+- Previous publishing URL (before repository rename): **https://mattmurz.github.io/**. It is historical, not the intended business name.
+- Current Pages deployment URL: **https://mattmurz.github.io/profito-systems.github.io/**. The last verified deployment before this release candidate was commit 31937d4a5c1cae92e5918870bda05885942a72a0, run 48361153978, with public HTTPS200 checks for Home, Miarka, Local, shared feedback assets and sitemap at 17:24 UTC on 9 December 2026. Legacy redirects remain unverified.
+- Historical custom-domain concept: **profito.systems**. Not the approved target; no domain purchase or DNS change is authorized.
+- A future .com address is NOT an approved near-term migration.
+- Final repository owner/layout for the full ecosystem is NOT YET DECIDED.
 
-Main file:
-index.html
+## Current public release
 
-Images:
-assets/
+- Current canonical code repository: `MattMurz/profito-systems.github.io`, `main`, repository ID 1228192552. The owner renamed the same repository on 9 December 2026. Preserve its identity and history; recovering the target hostname is a separate administrative task.
+- Public routes relative to the publishing base: `./`, `./miarka/`, `./local/`. The release candidate also integrates the previously reviewed public information guide at `./agents/`; it is not yet a verified live route. Internal navigation and shared assets must also work under a project Pages path.
+- The homepage begins with four equal visitor choices: measurement and planning, trades and services, shops and suppliers (including local food), and local community. Existing tools and contact remain accessible. Keep the product name Miarka across languages.
+- Built-in languages for Home, Miarka, Profito Local and feedback: EN, PL, DE, FR, ES, RO. Romanian terminology recovered from Gemini prototypes was adapted to current interfaces and warnings. Language and country remain separate, with Romania added to local discovery. Explicit choices survive reload and pass between modules. Other languages may use browser translation; no external translation service or automatic photo upload is required.
+- A quote accepts only a fresh explicit area handoff from Miarka or a deliberately requested planner estimate; a direct visit must leave quote fields blank even while displaying the example estimate.
+- Use the existing GitHub Actions **Check Profito site** and **Deploy Profito to GitHub Pages** pipelines.
+- Canonical links, sitemap, robots and the stored marketing source use the URL returned by the successful current Pages deployment. The public HTTP gate has passed, so all five generated marketing offers may include the verified project URL. Manual approval remains mandatory; no ads have been published and paid campaigns remain disabled. Do not print new QR without separate verification.
+- Keep both inquiry forms client-initiated and preserve data privacy. Do not expose TRIADA / FIFTH WORLD / NERVUS, MT5, private Google Drive files, tokens, or customer photos in public deploys.
 
-Publishing options:
-1. GitHub Pages ÔÇö best free starting point.
-2. Netlify / Vercel ÔÇö also good for static site.
-3. Google Drive link ÔÇö okay for sharing ZIP, not ideal for real website.
-4. Cloudinary later ÔÇö good for image hosting/optimization.
-5. Jotform later ÔÇö good for quote form.
+## Content and gallery consistency
 
-Before publishing:
-- replace placeholder phone number
-- replace placeholder email
-- decide whether to show only English, Polish, or both
-- later add real quote form link
+- The public brand covers practical West London services and accessible browser tools for local discovery, measurement and planning. International language access is not a promise of worldwide service coverage. Proximity-based pricing is a concept, not a guaranteed discount.
+- GitHub holds the public release assets. The public gallery manifest records only rank and public asset path; original filenames and private source paths belong outside public content. Matching a file in the public asset pool does not prove image rights or consent to feature it in the gallery.
+- Historical designs and unimplemented features are candidates, not public claims. No live shop, verified directory, payment or booking service is implied.
+
+## Printed QR, links and redirects — safety gate
+
+- Historical Drive concepts `Profito Systems — Unified Platform` and `Profito Systems — Mobile-First ConTech & Hyperlocal` set the QR input default to `https://profito.systems`.
+- Their QR canvas functions create deterministic decorative matrices; they do **not** encode a standards-compliant QR payload. NEVER publish or print those generated graphics as a verified QR code.
+- The existing Drive `QRCode` folder contains a separate QR software library, but is NOT proof that any particular public marketing QR was generated, scanned or printed successfully.
+- Before printing or replacing public QR: record exact destination, verify the website is accessible, use a standards-compliant generator, independently decode/scantest the output on real devices, and confirm branding and redirects.
+- Inventory old printed QR, cards, profiles and links before changing a hostname. Preserve working public links with verified redirects wherever technically possible.
+
+## Domain transition conditions
+
+Do not rename, move, delete, or recreate repositories/organizations merely to imitate the old URL. For a future `profito.systems` cutover, first prove legal ownership / control of the domain, registrar and DNS access, GitHub Pages ownership verification, certificate/HTTPS, links to the main site / Miarka / Local, QR destinations, search canonical/sitemap, Forms and Google Business profile. Check DNS/HTTPS from more than one client and preserve a rollback path. Proceed only with owner approval and existing verified tooling.
+
+Public PROFITO may later exchange explicitly approved data with the TRIADA/NERVUS control channel, but there is currently NO authenticated, approved direct bridge from public visitors to the private Manager. Do not make one as part of a rename.
+
+Source map: FIFTH WORLD Punkt Zero 02; PROFITO — approved project/GitHub bridge, 2026-11-15 and later verified amendments.

@@ -1,22 +1,22 @@
 # Profito Systems public modules — source and release contract
 
-Status: documented 2026-11-15. No private TRIADA data belongs in this public repo.
+Status: original contract 2026-11-15; public release reconciled 2026-12-09; release-candidate corrections 2026-12-12. No private TRIADA data belongs in this public repo.
 
 ## Visitor paths and current website
 
-- Home and Profito/MattMurz Works: https://mattmurz.github.io/
-- Contech Measure / Miarka: https://mattmurz.github.io/miarka/
-- Profito Local: https://mattmurz.github.io/local/
+- Home and Profito/MattMurz Works: https://mattmurz.github.io/profito-systems.github.io/
+- Contech Measure / Miarka: https://mattmurz.github.io/profito-systems.github.io/miarka/
+- Profito Local: https://mattmurz.github.io/profito-systems.github.io/local/
 
 One umbrella brand, independent navigation. Profito Local launches real searches on Google Maps using visitor-provided category, keyword and area only. It does not contain an owned or curated directory at this stage. The site is a voluntary feedback beta, without logins, subscriptions, payments or an automatic publishing queue.
 
-The historically desired host profito-systems.github.io currently returned HTTP 404. Do not migrate the GitHub Pages hostname, canonical links, sitemap or DNS without validating ownership, a non-breaking migration and end-to-end redirect behavior. Keep all currently shared public links working.
+The earlier organization-host URL profito-systems.github.io returned HTTP 404 in historical checks; it is not the current verified publishing address. Current project Pages public routes passed HTTPS200 on 9 December 2026 (run 48360434758). Do not migrate the GitHub Pages hostname, canonical links, sitemap or DNS without validating ownership, a non-breaking migration and end-to-end redirect behavior. Inventory and test old shared links and QR codes; legacy redirects have not been verified.
 
 ## Repository boundaries
 
-**Public site / deployable host:** MattMurz/mattmurz.github.io. The only GitHub Pages production source. Contains public home, the current deployable Miarka snapshot, static Profito Local preview, visitor feedback. The project brand name is Profito Systems, independent of the temporary Pages hostname.
+**Public site / deployable host:** MattMurz/profito-systems.github.io (same repository ID 1228192552, renamed by owner). The only GitHub Pages production source. Contains public home, the current deployable Miarka snapshot, static Profito Local preview, visitor feedback. The project brand name is Profito Systems, independent of the temporary Pages hostname.
 
-**Miarka/Contech development source:** profito-systems/contech-measure. Existing separate repo. Its README says main is canonical, but it is last updated October 1 while the deployed Miarka was updated November 15 with tests and a bilingual UI. This is a SOURCE-DRIFT conflict. Until reconciled, do not push the older module blindly into public production. Reconcile source against existing module history and the tested production snapshot, then enforce a single writer plus a versioned, tested one-way publication to the Pages host.
+**Miarka development source:** the former Contech organization repository is retired. Its preserved history is a reference, not an active deployment source. The historical SOURCE-DRIFT warning remains relevant when comparing recovered code against the current production baseline; it does not mean that a second development repository is active. The current deployable Miarka module in this repository is the release baseline. Select historical improvements only after comparison with the current implementation and regression tests; do not recreate the former organization or blindly synchronize old code.
 
 **Local community:** static user-facing preview within the current Pages repo; no separate database-backed repo yet. If self-serve listings are proven necessary, their independently moderated content and member-specific data can move into their own dedicated code service with a tested contract; do not create unused repositories, agents, accounts, managers or queues. No auto-publication of third-party details.
 
