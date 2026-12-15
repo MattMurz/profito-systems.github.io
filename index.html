@@ -1076,6 +1076,15 @@
       }
     }
 
+    // Keep shareable preference parameters consistent with explicit manual choices.
+    function updatePreferenceUrl(key, value) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set(key, value);
+        window.history.replaceState(window.history.state, '', url);
+      } catch (error) { /* Preferences still apply to the current page. */ }
+    }
+
     function setCountry(code, persist = false) {
       const nextCountry = supportedCountry(code) || 'GB';
       const previousCountry = currentCountry;
@@ -1085,6 +1094,7 @@
       });
       if (previousCountry !== currentCountry) syncCountryAreaDefaults(previousCountry, currentCountry);
       if (persist) {
+        updatePreferenceUrl('country', currentCountry);
         try {
           localStorage.setItem(countryStorageKey, currentCountry);
         } catch (error) {
@@ -1139,6 +1149,7 @@
         button.setAttribute('aria-pressed', String(active));
       });
       if (persist) {
+        updatePreferenceUrl('lang', currentLang);
         try {
           localStorage.setItem(languageStorageKey, currentLang);
         } catch (error) {

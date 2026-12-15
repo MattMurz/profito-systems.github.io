@@ -847,7 +847,14 @@
   const header = document.querySelector('.topbar');
   if (header) header.appendChild(switcher);
 
-  selector.addEventListener('change', () => setLanguage(selector.value));
+  selector.addEventListener('change', () => {
+    setLanguage(selector.value);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', language);
+      window.history.replaceState(window.history.state, '', url);
+    } catch (error) { /* No network or persistent storage required. */ }
+  });
   let pending = false;
   const observer = new MutationObserver(() => {
     if (pending) return;

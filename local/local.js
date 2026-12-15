@@ -323,14 +323,23 @@
       else if (/^\.\.\/(?:\?|$)/.test(link.getAttribute('href'))) link.href = '../' + query;
     }
   }
+  function updatePreferenceUrl(key, value) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set(key, value);
+      history.replaceState(history.state, '', url);
+    } catch (error) { /* No network or persistent storage required. */ }
+  }
   $('localLanguage').addEventListener('change', (event) => {
     lang = supportedLanguage(event.target.value) || 'en';
+    updatePreferenceUrl('lang', lang);
     translate();
   });
   $('localCountry').addEventListener('change', (event) => {
     if (!Object.hasOwn(countries, event.target.value)) return;
     const oldArea = areas[country];
     country = event.target.value;
+    updatePreferenceUrl('country', country);
     if (!$('localArea').value.trim() || $('localArea').value === oldArea) $('localArea').value = areas[country];
     mapLink.hidden = true; mapLink.removeAttribute('href');
     translate();
